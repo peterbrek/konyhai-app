@@ -88,7 +88,7 @@
   svg { display: block; }
 
   .wrap { max-width: 560px; margin: 0 auto; padding: 16px 20px 128px; display: grid; grid-gap: 24px; }
-  .wrap.is-edit { padding-bottom: 48px; }
+  .wrap.is-edit { padding-bottom: 112px; }
 
   header { display: grid; grid-gap: 8px; }
   .topline { min-height: 44px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; grid-gap: 12px; }
@@ -161,21 +161,6 @@
   .list-btn.is-on { border-color: var(--accent-fill); background: var(--accent-fill); color: var(--on-accent); }
   .list-btn:disabled { opacity: 0.6; }
   .confirm-del { height: 38px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--error); color: #FFFFFF; font-size: 15px; font-weight: 700; }
-  .add-row {
-    width: 100%; min-height: 52px; padding: 0 12px 0 14px; border: 0; border-top: 1px solid var(--divider); background: transparent;
-    display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; grid-gap: 14px;
-    text-align: left; color: var(--accent); font-size: 18px; font-weight: 600;
-  }
-  .add-row.is-first, .add-form.is-first { border-top: 0; }
-  .add-dot { width: 24px; height: 24px; border-radius: 12px; background: var(--accent-fill); display: grid; align-items: center; justify-items: center; }
-  .add-dot svg { width: 14px; height: 14px; }
-  .add-form { padding: 14px 16px 16px; border-top: 1px solid var(--divider); background: var(--soft); display: grid; grid-gap: 12px; }
-  .add-form label.field-label { font-size: 14px; font-weight: 600; color: var(--muted); }
-  .add-form input[type="text"] {
-    width: 100%; height: 48px; padding: 0 14px; border: 2px solid var(--field-line); border-radius: 12px; background: var(--field);
-    color: var(--ink); font: inherit; font-size: 18px;
-  }
-  .add-form input[type="text"]:focus { outline: none; border-color: var(--accent); }
   .check-line { display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: center; grid-gap: 10px; font-size: 16px; cursor: pointer; }
   .check-line input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent-fill); }
   .form-error { margin: 0; font-size: 15px; font-weight: 600; color: var(--error-text); }
@@ -183,6 +168,95 @@
   .btn-secondary { height: 44px; padding: 0 18px; border: 2px solid var(--line-strong); border-radius: 12px; background: var(--surface); color: var(--ink); font-size: 16px; font-weight: 600; }
   .btn-primary { height: 44px; padding: 0 20px; border: 0; border-radius: 12px; background: var(--accent-fill); color: var(--on-accent); font-size: 16px; font-weight: 700; }
   .btn-primary:disabled, .btn-secondary:disabled { opacity: 0.6; cursor: default; }
+
+  /* Szerkesztés: kereső */
+  .search-bar { position: -webkit-sticky; position: sticky; top: 0; z-index: 5; margin: -14px -20px -12px; padding: 8px 20px 12px; background: var(--ground); }
+  .search {
+    height: 52px; padding: 0 4px 0 14px; border: 2px solid var(--field-line); border-radius: 14px; background: var(--field);
+    display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; grid-gap: 10px; cursor: text;
+  }
+  .search:focus-within, .search.has-q { border-color: var(--accent); }
+  .search > svg { width: 22px; height: 22px; color: var(--muted); }
+  .search input {
+    width: 100%; min-width: 0; height: 44px; padding: 0; border: 0; background: transparent; color: var(--ink);
+    font: inherit; font-size: 18px; -webkit-appearance: none; appearance: none; border-radius: 0;
+  }
+  .search input:focus { outline: none; }
+  .search input::placeholder { color: var(--muted-2); }
+  .search input::-webkit-search-cancel-button, .search input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+  .search-clear { width: 40px; height: 40px; padding: 0; border: 0; background: transparent; display: grid; align-items: center; justify-items: center; }
+  .search-clear span { width: 22px; height: 22px; border-radius: 11px; background: var(--dash); display: grid; align-items: center; justify-items: center; }
+  .search-clear svg { width: 12px; height: 12px; }
+  .search-clear[hidden] { display: none !important; }
+  .info { padding: 22px 20px; display: grid; grid-gap: 6px; }
+  .info p { margin: 0; }
+  .info .big { font-size: 19px; font-weight: 700; }
+  .info .small { font-size: 16px; line-height: 1.45; color: var(--muted); }
+  .info .count-line { margin-top: 6px; font-size: 15px; color: var(--muted); }
+  .info .count-line strong { color: var(--ink); }
+  .info .btn-primary { margin-top: 10px; height: 52px; border-radius: 14px; font-size: 17px; display: grid; grid-auto-flow: column; justify-content: center; align-items: center; grid-gap: 8px; }
+  .info .btn-primary svg { width: 18px; height: 18px; }
+
+  .srow { min-height: 62px; padding: 8px 12px 8px 4px; }
+  .sname { min-width: 0; }
+  .sname .name { display: block; line-height: 1.3; }
+  .sname .name b { font-weight: 800; }
+  .scat { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); }
+  .del-ring { width: 22px; height: 22px; border-radius: 11px; border: 2px solid var(--error); display: grid; align-items: center; justify-items: center; }
+  .del-ring svg { width: 12px; height: 12px; -webkit-transition: transform 150ms ease; transition: transform 150ms ease; }
+  .srow.is-confirm { padding-right: 8px; }
+  .srow.is-confirm .del-ring { background: var(--error); }
+  .confirm-actions { display: grid; grid-auto-flow: column; align-items: center; grid-gap: 4px; }
+  .cancel-link { height: 38px; padding: 0 10px; border: 0; background: transparent; color: var(--muted); font-size: 15px; font-weight: 600; }
+  .del-ring { color: var(--error); }
+  .add-new {
+    width: 100%; min-height: 52px; padding: 0 14px; border: 0; border-top: 1px solid var(--divider); background: var(--soft);
+    display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; grid-gap: 12px;
+    text-align: left; color: var(--accent); font-size: 16px; font-weight: 600;
+  }
+  .add-dot { width: 24px; height: 24px; border-radius: 12px; background: var(--accent-fill); display: grid; align-items: center; justify-items: center; }
+  .add-dot svg { width: 14px; height: 14px; }
+
+  /* Szerkesztés: új termék */
+  .new-form { padding: 18px 16px 16px; display: grid; grid-gap: 16px; }
+  .new-form .form-title { margin: 0; font-size: 20px; font-weight: 800; }
+  .new-form .field { display: grid; grid-gap: 6px; }
+  .field-label { font-size: 14px; font-weight: 600; color: var(--muted); }
+  .new-form input[type="text"] {
+    width: 100%; height: 48px; padding: 0 14px; border: 2px solid var(--field-line); border-radius: 12px; background: var(--field);
+    color: var(--ink); font: inherit; font-size: 18px;
+  }
+  .new-form input[type="text"]:focus { outline: none; border-color: var(--accent); }
+  .cat-pick { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .cat-pick legend { padding: 0; margin-bottom: 6px; }
+  .cat-list { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .cat-opt {
+    min-height: 48px; padding: 0 12px; border-top: 1px solid var(--divider); background: var(--surface);
+    display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; grid-gap: 10px; font-size: 16px; font-weight: 500; cursor: pointer;
+  }
+  .cat-opt:first-child { border-top: 0; }
+  .cat-opt input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent-fill); }
+  .cat-opt.is-on { background: var(--ok-bg); font-weight: 700; }
+  .sugg { padding: 2px 8px; border-radius: 10px; background: var(--ok-bg); color: var(--ok-fg); font-size: 12px; font-weight: 700; }
+  .cat-opt.is-on .sugg { background: var(--surface); }
+  .sugg[hidden] { display: none !important; }
+
+  /* Szerkesztés: visszajelzés visszavonással */
+  .toast {
+    position: fixed; left: 16px; right: 16px; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 20;
+    max-width: 528px; margin: 0 auto; padding: 10px 8px 10px 16px; border-radius: 16px; background: #1C1917; color: #FFFFFF;
+    display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; grid-gap: 10px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  }
+  .toast-icon { width: 24px; height: 24px; border-radius: 12px; background: #2B7A5C; display: grid; align-items: center; justify-items: center; }
+  .toast-icon svg { width: 14px; height: 14px; }
+  .toast p { margin: 0; font-size: 15px; line-height: 1.35; }
+  .toast button { height: 40px; padding: 0 10px; border: 0; background: transparent; color: #6CC9A3; font-size: 15px; font-weight: 700; }
+  .toast button[hidden] { display: none !important; }
+  @media (prefers-color-scheme: dark) {
+    .toast { background: #F2EFEA; color: #1C1917; }
+    .toast button { color: #1E5A46; }
+  }
 
   .bottom {
     position: fixed; left: 0; right: 0; bottom: 0;
@@ -267,12 +341,18 @@
       <button type="button" role="tab" id="tabRecipes" data-tab="recipes" aria-selected="false">Receptek</button>
     </div>
     <p id="recipesSub" class="sub" hidden>Mit tudsz megfőzni? A kosárba tett tételek már megvettnek számítanak.</p>
-    <p id="editSub" class="sub" hidden>A „Listára” gombbal felteszed a bevásárlólistára, a piros jellel törölsz. Új terméket a kategória alján adhatsz hozzá.</p>
     <div id="progress">
       <p id="progressText" class="progress-text"></p>
       <div class="bar" style="margin-top:10px"><div id="bar"></div></div>
     </div>
   </header>
+  <div id="searchBar" class="search-bar" hidden>
+    <div id="searchBox" class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+      <input id="search" type="search" placeholder="Termék keresése…" aria-label="Termék keresése" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="60">
+      <button type="button" id="searchClear" class="search-clear" aria-label="Keresés törlése" hidden><span><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></span></button>
+    </div>
+  </div>
   <div id="note" class="note" role="status" hidden>
     <span class="note-icon" aria-hidden="true">
       <svg id="iconOk" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 7"></polyline></svg>
@@ -287,6 +367,12 @@
     </button>
   </div>
   <div id="list"><p class="loading">Betöltés…</p></div>
+</div>
+
+<div id="toast" class="toast" role="status" hidden>
+  <span class="toast-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 7"></polyline></svg></span>
+  <p id="toastText"></p>
+  <button type="button" id="toastUndo">Visszavonás</button>
 </div>
 
 <div id="bottom" class="bottom">
@@ -392,6 +478,7 @@
 
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17.5 19 7"></polyline></svg>';
   var MINUS = '<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"></path></svg>';
+  var MINUS_RED = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>';
   var PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M12 6v12"></path><path d="M6 12h12"></path></svg>';
   var PLUS_C = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 6v12"></path><path d="M6 12h12"></path></svg>';
   var CHEVRON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 5 16 12 9 19"></polyline></svg>';
@@ -411,8 +498,11 @@
     confirmDel: null,     // törlésre kijelölt termék ID
     listBusy: {},         // termékek, amelyeknek a listára tétele épp mentődik
     writes: 0,            // módosító hívások száma: a közben elindult frissítés régi adatot hozhat
-    addCat: null,         // kategória, ahol épp új terméket veszünk fel
+    query: '',            // szerkesztő mód: a keresőbe írt szöveg
+    newOpen: false,       // szerkesztő mód: nyitva van-e az új termék űrlapja
     newName: '',
+    newCat: null,         // az új termék kiválasztott kategóriája
+    newCatPicked: false,  // a felhasználó maga választott-e kategóriát (akkor a javaslat már nem írja felül)
     addToList: true,
     addError: '',
     adding: false
@@ -519,7 +609,7 @@
     $('wrap').className = 'wrap' + (editing ? ' is-edit' : '');
     $('bottom').hidden = editing;
     $('progress').hidden = editing || recipesTab;
-    $('editSub').hidden = !editing;
+    $('searchBar').hidden = !editing;
     $('recipesSub').hidden = !recipesTab || !S.data || !!S.recipe;
     $('tabs').hidden = editing || !S.data;
     $('tabList').setAttribute('aria-selected', recipesTab ? 'false' : 'true');
@@ -765,46 +855,190 @@
     window.scrollTo(0, 0);
   }
 
-  function renderEdit() {
-    setSync('Szerkesztés · minden kamra-termék', null);
-    var all = function () { return true; };
-    var meta = categoriesWithOrphans(all);
+  /* ---------------- Szerkesztés: keresés ---------------- */
 
-    $('list').innerHTML = '<div class="sections">' + meta.cats.map(function (c) {
-      var items = productsIn(c.id, meta.known, all);
-      var rows = items.map(function (p) {
-        if (S.confirmDel === p.id) {
-          return '<div class="erow is-confirm">' +
-            '<button type="button" class="del-btn" data-ask="' + esc(p.id) + '" aria-label="Mégse"><span class="del-dot">' + MINUS + '</span></button>' +
-            '<span class="name">' + esc(p.name) + '</span>' +
-            '<button type="button" class="confirm-del" data-del="' + esc(p.id) + '">Törlés</button></div>';
-        }
-        return '<div class="erow">' +
-          '<button type="button" class="del-btn" data-ask="' + esc(p.id) + '" aria-label="Törlés: ' + esc(p.name) + '"><span class="del-dot">' + MINUS + '</span></button>' +
-          '<span class="name">' + esc(p.name) + '</span>' +
-          listButton(p) + '</div>';
-      }).join('');
+  // Kisbetűs, ékezet nélküli alak: a „tejfol” is megtalálja a Tejfölt.
+  function fold(str) {
+    str = String(str || '').toLowerCase();
+    if (str.normalize) str = str.normalize('NFD').replace(/[̀-ͯ]/g, '');
+    return str;
+  }
 
-      var first = items.length ? '' : ' is-first';
-      var add;
-      if (c.id === '__egyeb') {
-        add = '';
-      } else if (S.addCat === c.id) {
-        add = '<div class="add-form' + first + '">' +
-          '<label class="field-label" for="newName">Új termék – ' + esc(c.name) + '</label>' +
-          '<input id="newName" type="text" maxlength="60" placeholder="Termék neve" autocomplete="off" autocapitalize="sentences" value="' + esc(S.newName) + '">' +
-          (S.addError ? '<p class="form-error">' + esc(S.addError) + '</p>' : '') +
-          '<label class="check-line"><input id="addToList" type="checkbox"' + (S.addToList ? ' checked' : '') + '><span>Rögtön a bevásárlólistára</span></label>' +
-          '<div class="form-actions"><button type="button" class="btn-secondary" data-cancel-add="1"' + (S.adding ? ' disabled' : '') + '>Mégse</button>' +
-          '<button type="button" class="btn-primary" data-confirm-add="1"' + (S.adding ? ' disabled' : '') + '>' + (S.adding ? 'Mentés…' : 'Hozzáadás') + '</button></div>' +
-          '</div>';
-      } else {
-        add = '<button type="button" class="add-row' + first + '" data-add="' + esc(c.id) + '"><span class="add-dot" aria-hidden="true">' + PLUS + '</span><span>Új termék</span></button>';
+  function cleanName(str) {
+    return String(str || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function capitalize(str) {
+    return str ? str.charAt(0).toUpperCase() + str.slice(1) : str;
+  }
+
+  function categoryNames() {
+    var names = {};
+    S.data.categories.forEach(function (c) { names[c.id] = c.name; });
+    return names;
+  }
+
+  /** A keresés találatai: elöl a névvel kezdődők, aztán a szókezdők, végül a névben bárhol egyezők; mindegyik ábécérendben. */
+  function searchResults(query) {
+    var q = fold(cleanName(query));
+    var out = { list: [], exact: false };
+    if (!q) return out;
+    S.data.products.forEach(function (p) {
+      var name = p.name.normalize ? p.name.normalize('NFC') : p.name;
+      var f = fold(name);
+      if (f === q) out.exact = true;
+      var at = f.indexOf(q);
+      if (at === -1) return;
+      var rank = 2;
+      if (at === 0) rank = 0;
+      else if (/[^a-z0-9]/.test(f.charAt(at - 1))) rank = 1;
+      else {
+        var w = f.search(new RegExp('(^|[^a-z0-9])' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+        if (w !== -1) { at = w === 0 ? 0 : w + 1; rank = at === 0 ? 0 : 1; }
       }
+      out.list.push({ p: p, name: name, at: f.length === name.length ? at : -1, len: q.length, rank: rank });
+    });
+    out.list.sort(function (a, b) { return (a.rank - b.rank) || compareNames(a.p, b.p); });
+    return out;
+  }
 
-      return '<section><div class="sec-head"><h2>' + esc(c.name) + '</h2><span>' + items.length + ' termék</span></div>' +
-        '<div class="card">' + rows + add + '</div></section>';
-    }).join('') + '</div>';
+  function highlighted(r) {
+    if (r.at < 0) return esc(r.name);
+    return esc(r.name.slice(0, r.at)) + '<b>' + esc(r.name.slice(r.at, r.at + r.len)) + '</b>' + esc(r.name.slice(r.at + r.len));
+  }
+
+  // Kulcsszavak arra az esetre, ha a meglévő termékek között nincs hasonló nevű.
+  var CAT_HINTS = [
+    { words: /fagyasztott|mirelit|jegkrem|nuggets/, cat: /fagy/ },
+    { words: /sajt|joghurt|turo|vaj\b|kefir|tejfol|tejszin|mozzarella|hus\b|csirke|pulyka|sertes|marha|sonka|kolbasz|szalami|virsli|bacon|lazac|hal\b/, cat: /hus|tej/ },
+    { words: /kenyer|kifli|zsemle|zsomle|kalacs|bagett|pogacsa|croissant|buci|kalacs|tortilla|piskota/, cat: /pek/ },
+    { words: /alma|banan|citrom|narancs|mandarin|korte|szolo|eper|dinnye|hagyma|paprika|paradicsom|uborka|repa|tojas|gomba|salata|spenot|krumpli|burgonya|zeller|retek|kaposzta|cukkini|brokkoli|petrezselyem|gyumolcs|zoldseg/, cat: /zoldseg|gyumolcs/ },
+    { words: /papir|mosogato|mosopor|mososzer|oblito|tisztito|sampon|tusfurdo|szappan|kezmoso|szivacs|folia|zsak|fogkrem|fogkefe|pelenka|torlo|zsepi|zsebkendo/, cat: /vegyi|papir|otthon/ }
+  ];
+
+  /** Javasolt kategória az új termékhez: ahol a hasonló nevű meglévő termékek vannak, különben kulcsszó alapján. */
+  function suggestCategory(name) {
+    var n = fold(cleanName(name));
+    if (n.length < 2) return null;
+    var known = categoryNames();
+    var score = {};
+    var words = function (x) { return x.split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 4; }); };
+    var nWords = words(n);
+    S.data.products.forEach(function (p) {
+      if (!known[p.catId]) return;
+      var f = fold(p.name);
+      var pts = 0;
+      if (f === n) pts = 5;
+      else if ((f.length >= 3 && n.indexOf(f) !== -1) || (n.length >= 3 && f.indexOf(n) !== -1)) pts = 2;
+      else if (nWords.some(function (w) { return words(f).some(function (v) { return v.slice(0, 4) === w.slice(0, 4); }); })) pts = 1;
+      if (pts) score[p.catId] = (score[p.catId] || 0) + pts;
+    });
+    var best = null;
+    S.data.categories.forEach(function (c) { if (score[c.id] && (!best || score[c.id] > score[best])) best = c.id; });
+    if (best) return best;
+    for (var i = 0; i < CAT_HINTS.length; i++) {
+      if (!CAT_HINTS[i].words.test(n)) continue;
+      for (var j = 0; j < S.data.categories.length; j++) {
+        if (CAT_HINTS[i].cat.test(fold(S.data.categories[j].name))) return S.data.categories[j].id;
+      }
+    }
+    return null;
+  }
+
+  function renderEdit() {
+    setSync('Szerkesztés · keresés a kamrában', null);
+    var q = cleanName(S.query);
+    $('searchBox').className = 'search' + (S.query ? ' has-q' : '');
+    $('searchClear').hidden = !S.query;
+    if ($('search').value !== S.query) $('search').value = S.query;
+
+    if (S.newOpen) { renderNewForm(); return; }
+
+    if (!q) {
+      var onList = S.data.products.filter(function (p) { return !p.have; }).length;
+      $('list').innerHTML = '<div class="card info">' +
+        '<p class="big">Mit tennél a listára?</p>' +
+        '<p class="small">Kezdd el beírni a termék nevét – ékezet nélkül is megtalálja. A találatok közül egy koppintással a bevásárlólistára teheted.</p>' +
+        '<p class="count-line">' + (onList ? 'A listán most <strong>' + onList + ' tétel</strong> van.' : 'A bevásárlólista most üres.') + '</p>' +
+        '</div>';
+      return;
+    }
+
+    var res = searchResults(q);
+    var title = capitalize(q);
+    if (!res.list.length) {
+      $('list').innerHTML = '<div class="card info">' +
+        '<p class="big">Nincs „' + esc(q) + '” a kamrában</p>' +
+        '<p class="small">Felveheted új termékként. A kategóriát a következő lépésben választod ki.</p>' +
+        '<button type="button" class="btn-primary" data-new="1">' + PLUS_C + '<span>Új termék: ' + esc(title) + '</span></button>' +
+        '</div>';
+      return;
+    }
+
+    var names = categoryNames();
+    var rows = res.list.map(function (r) {
+      var p = r.p;
+      var nameHtml = '<span class="sname"><span class="name">' + highlighted(r) + '</span><span class="scat">' + esc(names[p.catId] || 'Egyéb') + '</span></span>';
+      if (S.confirmDel === p.id) {
+        return '<div class="erow srow is-confirm">' +
+          '<button type="button" class="del-btn" data-ask="' + esc(p.id) + '" aria-label="Mégse"><span class="del-ring">' + MINUS + '</span></button>' +
+          nameHtml +
+          '<span class="confirm-actions"><button type="button" class="cancel-link" data-ask="' + esc(p.id) + '">Mégse</button>' +
+          '<button type="button" class="confirm-del" data-del="' + esc(p.id) + '">Törlés</button></span></div>';
+      }
+      return '<div class="erow srow">' +
+        '<button type="button" class="del-btn" data-ask="' + esc(p.id) + '" aria-label="Törlés: ' + esc(p.name) + '"><span class="del-ring">' + MINUS_RED + '</span></button>' +
+        nameHtml + listButton(p) + '</div>';
+    }).join('');
+    var offer = res.exact ? '' :
+      '<button type="button" class="add-new" data-new="1"><span class="add-dot" aria-hidden="true">' + PLUS + '</span><span>Nincs köztük? Új termék: „' + esc(title) + '”</span></button>';
+
+    $('list').innerHTML = '<section><div class="sec-head"><h2>Találatok</h2><span>' + res.list.length + ' találat</span></div>' +
+      '<div class="card">' + rows + offer + '</div></section>';
+  }
+
+  function renderNewForm() {
+    var sugg = suggestCategory(S.newName);
+    var cats = S.data.categories.map(function (c) {
+      var on = S.newCat === c.id;
+      return '<label class="cat-opt' + (on ? ' is-on' : '') + '" data-cat="' + esc(c.id) + '">' +
+        '<input type="radio" name="newCat" value="' + esc(c.id) + '"' + (on ? ' checked' : '') + '>' +
+        '<span>' + esc(c.name) + '</span>' +
+        '<span class="sugg"' + (sugg === c.id ? '' : ' hidden') + '>javasolt</span></label>';
+    }).join('');
+    $('list').innerHTML = '<div class="card new-form">' +
+      '<p class="form-title">Új termék</p>' +
+      '<div class="field"><label class="field-label" for="newName">Termék neve</label>' +
+      '<input id="newName" type="text" maxlength="60" autocomplete="off" autocapitalize="sentences" value="' + esc(S.newName) + '"></div>' +
+      '<fieldset class="cat-pick"><legend class="field-label">Kategória</legend><div class="cat-list">' + cats + '</div></fieldset>' +
+      '<label class="check-line"><input id="addToList" type="checkbox"' + (S.addToList ? ' checked' : '') + '><span>Rögtön a bevásárlólistára</span></label>' +
+      (S.addError ? '<p class="form-error">' + esc(S.addError) + '</p>' : '') +
+      '<div class="form-actions"><button type="button" class="btn-secondary" data-cancel-add="1"' + (S.adding ? ' disabled' : '') + '>Mégse</button>' +
+      '<button type="button" class="btn-primary" data-confirm-add="1"' + (S.adding ? ' disabled' : '') + '>' + (S.adding ? 'Mentés…' : 'Hozzáadás') + '</button></div>' +
+      '</div>';
+  }
+
+  /** A kategória-választó frissítése újrarajzolás nélkül (így a névmező nem veszti el a fókuszt). */
+  function syncCategoryPicker() {
+    var sugg = suggestCategory(S.newName);
+    Array.prototype.forEach.call(document.querySelectorAll('.cat-opt'), function (el) {
+      var id = el.getAttribute('data-cat');
+      var on = S.newCat === id;
+      el.className = 'cat-opt' + (on ? ' is-on' : '');
+      el.querySelector('input').checked = on;
+      el.querySelector('.sugg').hidden = sugg !== id;
+    });
+  }
+
+  // Szerkesztő módban: felteszi a terméket a bevásárlólistára, vagy leveszi róla.
+  function listButton(p) {
+    var busy = S.listBusy[p.id] ? ' disabled' : '';
+    if (p.have) {
+      return '<button type="button" class="list-btn" data-list="' + esc(p.id) + '" aria-pressed="false" aria-label="Listára: ' + esc(p.name) + '"' + busy + '>' +
+        PLUS_C + '<span>Listára</span></button>';
+    }
+    return '<button type="button" class="list-btn is-on" data-list="' + esc(p.id) + '" aria-pressed="true" aria-label="Levétel a listáról: ' + esc(p.name) + '"' + busy + '>' +
+      CHECK_C + '<span>Listán</span></button>';
   }
 
   var noteTimer = null;
@@ -821,7 +1055,7 @@
 
   function toggleOnList(id) {
     var idx = findIndex(id);
-    if (idx === -1 || S.listBusy[id]) return;
+    if (idx === -1 || S.listBusy[id]) return false;
     var p = S.data.products[idx];
     var before = { have: p.have, missingSince: p.missingSince };
     var cartBefore = S.cart.slice();
@@ -838,6 +1072,7 @@
       })
       .withFailureHandler(function (err) {
         delete S.listBusy[id];
+        hideToast();
         p.have = before.have;
         p.missingSince = before.missingSince;
         S.cart = cartBefore;
@@ -846,6 +1081,7 @@
         note('Nem sikerült menteni', (err && err.message) || 'Ellenőrizd a netkapcsolatot, és próbáld újra.', true);
       })
       .setHave(KEY, id, !toList);
+    return true;
   }
 
   function note(title, body, isError) {
@@ -900,16 +1136,22 @@
   function enterEdit() {
     S.mode = 'edit';
     S.confirmDel = null;
-    S.addCat = null;
+    S.query = '';
+    S.newOpen = false;
     render();
     window.scrollTo(0, 0);
+    // A kattintáson belül kell fókuszálni, különben az iPhone nem nyitja ki a billentyűzetet.
+    try { $('search').focus(); } catch (e) {}
   }
 
   function exitEdit() {
+    try { $('search').blur(); } catch (e) {}
     S.mode = 'list';
     S.confirmDel = null;
-    S.addCat = null;
+    S.query = '';
+    S.newOpen = false;
     S.addError = '';
+    hideToast();
     render();
     window.scrollTo(0, 0);
     load();
@@ -920,7 +1162,15 @@
     return -1;
   }
 
-  function removeProduct(id) {
+  function setQuery(value) {
+    S.query = value;
+    S.confirmDel = null;
+    S.newOpen = false;
+    S.addError = '';
+    render();
+  }
+
+  function removeProduct(id, undoable) {
     var idx = findIndex(id);
     if (idx === -1) return;
     var removed = S.data.products.splice(idx, 1)[0];
@@ -929,10 +1179,12 @@
     saveCart();
     S.confirmDel = null;
     render();
+    if (undoable) toast(removed.name + ' törölve a kamrából', function () { restoreProduct(removed); });
     write()
       .withSuccessHandler(function () {})
       .withFailureHandler(function (err) {
-        S.data.products.splice(idx, 0, removed);
+        hideToast();
+        S.data.products.splice(Math.min(idx, S.data.products.length), 0, removed);
         if (wasInCart) { S.cart.push(id); saveCart(); }
         render();
         note('Nem sikerült törölni', (err && err.message) || 'Ellenőrizd a netkapcsolatot, és próbáld újra.', true);
@@ -940,41 +1192,57 @@
       .deleteProduct(KEY, id);
   }
 
-  function openAdd(catId) {
-    S.addCat = catId;
-    S.newName = '';
-    S.addError = '';
+  // Visszavonás törlés után: ugyanazzal a névvel, kategóriával és listás állapottal újra felveszi.
+  function restoreProduct(p) {
+    write()
+      .withSuccessHandler(function (product) {
+        if (product) S.data.products.push(product);
+        render();
+      })
+      .withFailureHandler(function (err) {
+        note('Nem sikerült visszaállítani', (err && err.message) || 'Ellenőrizd a netkapcsolatot, és próbáld újra.', true);
+      })
+      .addProduct(KEY, p.catId, p.name, p.have);
+  }
+
+  function openNew() {
+    var name = capitalize(cleanName(S.query));
+    S.newOpen = true;
+    S.newName = name;
+    S.newCat = suggestCategory(name);
+    S.newCatPicked = false;
     S.addToList = true;
+    S.addError = '';
     S.confirmDel = null;
+    hideToast();
+    try { $('search').blur(); } catch (e) {}
     render();
-    setTimeout(function () {
-      var input = $('newName');
-      if (input) { try { input.focus(); } catch (e) {} }
-    }, 30);
+    window.scrollTo(0, 0);
   }
 
   function cancelAdd() {
-    S.addCat = null;
-    S.newName = '';
+    S.newOpen = false;
     S.addError = '';
     render();
   }
 
   function confirmAdd() {
-    if (S.adding || !S.addCat) return;
+    if (S.adding || !S.newOpen) return;
     var input = $('newName');
     if (input) S.newName = input.value;
     var box = $('addToList');
     if (box) S.addToList = box.checked;
-    var name = S.newName.replace(/\s+/g, ' ').trim();
-    var catId = S.addCat;
+    var name = cleanName(S.newName);
+    var catId = S.newCat;
     if (!name) { S.addError = 'Adj meg egy nevet.'; render(); return; }
+    if (!catId) { S.addError = 'Válaszd ki, melyik kategóriába tartozik.'; render(); return; }
     var lower = name.toLowerCase();
     if (S.data.products.some(function (p) { return p.catId === catId && p.name.toLowerCase() === lower; })) {
       S.addError = 'Ez a termék már szerepel ebben a kategóriában.';
       render();
       return;
     }
+    var toList = S.addToList;
     S.adding = true;
     S.addError = '';
     render();
@@ -982,16 +1250,65 @@
       .withSuccessHandler(function (product) {
         S.adding = false;
         S.data.products.push(product);
-        S.addCat = null;
+        S.newOpen = false;
+        S.query = product.name;
         S.newName = '';
         render();
+        var cat = categoryNames()[product.catId] || '';
+        toast(product.name + (toList ? ' felkerült a listára' : ' bekerült a kamrába') + (cat ? ' · ' + cat : ''), function () {
+          removeProduct(product.id, false);
+        });
       })
       .withFailureHandler(function (err) {
         S.adding = false;
         S.addError = (err && err.message) || 'Nem sikerült menteni. Ellenőrizd a netkapcsolatot.';
         render();
       })
-      .addProduct(KEY, catId, name, !S.addToList);
+      .addProduct(KEY, catId, name, !toList);
+  }
+
+  /** Visszavonás: ha az előző mentés még fut, megvárja, aztán visszaállítja a korábbi állapotot. */
+  function revertOnList(id, have, tries) {
+    tries = tries || 0;
+    var p = S.data.products[findIndex(id)];
+    if (!p) return;
+    if (S.listBusy[id]) {
+      if (tries < 100) setTimeout(function () { revertOnList(id, have, tries + 1); }, 150);
+      return;
+    }
+    if (p.have !== have) toggleOnList(id);
+  }
+
+  /* ---------------- Visszajelzés visszavonással ---------------- */
+
+  var toastTimer = null;
+  var toastUndo = null;
+
+  function toast(text, undo) {
+    $('toastText').textContent = text;
+    toastUndo = undo || null;
+    $('toastUndo').hidden = !undo;
+    $('toast').hidden = false;
+    placeToast();
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 5000);
+  }
+
+  function hideToast() {
+    clearTimeout(toastTimer);
+    toastUndo = null;
+    $('toast').hidden = true;
+  }
+
+  // Nyitott billentyűzetnél a látható rész aljára kerül, hogy ne takarja ki a billentyűzet.
+  function placeToast() {
+    var t = $('toast');
+    var vv = window.visualViewport;
+    if (t.hidden || !vv) return;
+    var keyboard = window.innerHeight - vv.height > 120;
+    if (!keyboard) { t.style.top = ''; t.style.bottom = ''; return; }
+    t.style.bottom = 'auto';
+    t.style.top = Math.max(8, Math.round(vv.offsetTop + vv.height - t.offsetHeight - 12)) + 'px';
   }
 
   /* ---------------- Események ---------------- */
@@ -1007,27 +1324,68 @@
       if (el) toggle(el.getAttribute('data-id'));
       return;
     }
-    if ((el = closest(t, '[data-list]'))) { toggleOnList(el.getAttribute('data-list')); return; }
-    if ((el = closest(t, '[data-del]'))) { removeProduct(el.getAttribute('data-del')); return; }
+    if ((el = closest(t, '[data-list]'))) {
+      var lid = el.getAttribute('data-list');
+      var lp = S.data.products[findIndex(lid)];
+      var wasHave = lp && lp.have;
+      if (lp && toggleOnList(lid)) {
+        toast(lp.have ? lp.name + ' lekerült a listáról' : lp.name + ' felkerült a bevásárlólistára', function () { revertOnList(lid, wasHave); });
+      }
+      return;
+    }
+    if ((el = closest(t, '[data-del]'))) { removeProduct(el.getAttribute('data-del'), true); return; }
     if ((el = closest(t, '[data-ask]'))) {
       var id = el.getAttribute('data-ask');
       S.confirmDel = S.confirmDel === id ? null : id;
       render();
       return;
     }
-    if ((el = closest(t, '[data-add]'))) { openAdd(el.getAttribute('data-add')); return; }
+    if (closest(t, '[data-new]')) { openNew(); return; }
     if (closest(t, '[data-cancel-add]')) { cancelAdd(); return; }
     if (closest(t, '[data-confirm-add]')) { confirmAdd(); return; }
   });
   $('list').addEventListener('input', function (e) {
-    if (e.target.id === 'newName') S.newName = e.target.value;
+    if (e.target.id !== 'newName') return;
+    S.newName = e.target.value;
+    if (!S.newCatPicked) S.newCat = suggestCategory(S.newName);
+    syncCategoryPicker();
   });
   $('list').addEventListener('change', function (e) {
     if (e.target.id === 'addToList') S.addToList = e.target.checked;
+    if (e.target.name === 'newCat') {
+      S.newCat = e.target.value;
+      S.newCatPicked = true;
+      syncCategoryPicker();
+    }
   });
   $('list').addEventListener('keydown', function (e) {
     if (e.target.id === 'newName' && (e.key === 'Enter' || e.keyCode === 13)) { e.preventDefault(); confirmAdd(); }
   });
+  $('search').addEventListener('input', function (e) { setQuery(e.target.value); });
+  $('search').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.keyCode !== 13) return;
+    e.preventDefault();
+    var q = cleanName(S.query);
+    if (q && !searchResults(q).list.length) openNew();
+    else { try { $('search').blur(); } catch (err) {} }
+  });
+  $('searchBox').addEventListener('click', function (e) {
+    if (closest(e.target, '#searchClear')) {
+      setQuery('');
+      try { $('search').focus(); } catch (err) {}
+      return;
+    }
+    if (e.target !== $('search')) { try { $('search').focus(); } catch (err) {} }
+  });
+  $('toastUndo').addEventListener('click', function () {
+    var undo = toastUndo;
+    hideToast();
+    if (undo) undo();
+  });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', placeToast);
+    window.visualViewport.addEventListener('scroll', placeToast);
+  }
   $('modeBtn').addEventListener('click', function () {
     if (S.mode === 'edit') exitEdit(); else enterEdit();
   });
