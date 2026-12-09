@@ -474,6 +474,7 @@
     });
   }
   var CART_KEY = 'bevasarlas_kosar';
+  var DATA_KEY = 'bevasarlas_adatok';   // a legutóbb letöltött lista: indításkor azonnal ez látszik, amíg a friss megjön
   var REFRESH_MS = 60000;
 
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17.5 19 7"></polyline></svg>';
@@ -486,7 +487,8 @@
   var CHECK_C = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17.5 19 7"></polyline></svg>';
 
   var S = {
-    data: null,
+    data: loadSavedData(),
+    fresh: false,         // megjött-e már a táblázatból a friss adat (addig a legutóbb letöltött látszik)
     cart: loadCart(),     // kipipált, még nem szinkronizált termék-ID-k
     saving: false,
     error: false,
@@ -542,6 +544,23 @@
 
   function inCart(id) { return S.cart.indexOf(id) !== -1; }
 
+  // A mentett lista csak ugyanahhoz a webalkalmazáshoz tartozik.
+  function dataOwner() { return CONN.api || 'apps-script'; }
+
+  function loadSavedData() {
+    try {
+      var v = JSON.parse(localStorage.getItem(DATA_KEY) || 'null');
+      if (v && v.owner === dataOwner() && v.data && Array.isArray(v.data.products) && Array.isArray(v.data.categories)) return v.data;
+    } catch (e) {}
+    return null;
+  }
+
+  /** Elmenti a mostani állapotot, hogy a következő indításkor azonnal legyen mit mutatni. */
+  function saveData() {
+    if (!S.data) return;
+    try { localStorage.setItem(DATA_KEY, JSON.stringify({ owner: dataOwner(), at: Date.now(), data: S.data })); } catch (e) {}
+  }
+
   /* ---------------- Adatok ---------------- */
 
   /** Módosító hívás: ugyanaz, mint a server(), de jelzi, hogy a közben futó frissítés eredménye már régi. */
@@ -556,10 +575,15 @@
     server()
       .withSuccessHandler(function (d) {
         // Ha közben módosítottunk valamit, ez az adat már régi: a következő frissítés hozza a jót.
-        if (S.data && S.writes !== writesAtStart) return;
+        if (S.data && S.writes !== writesAtStart) {
+          if (!S.fresh) setTimeout(load, 2000);
+          return;
+        }
         S.data = d;
+        S.fresh = true;
         S.error = false;
         pruneCart();
+        saveData();
         render();
       })
       .withFailureHandler(function (err) {
@@ -684,7 +708,8 @@
   }
 
   function updateSync() {
-    if (S.error) setSync('Nincs kapcsolat – a pipák megmaradnak', 'var(--error)');
+    if (S.error) setSync(S.fresh ? 'Nincs kapcsolat – a pipák megmaradnak' : (/hozzáférés|link/i.test(S.errorMsg) ? S.errorMsg : 'Nincs kapcsolat – a legutóbb letöltött lista látszik'), 'var(--error)');
+    else if (!S.fresh) setSync('Frissítés…', 'var(--dash)');
     else if (S.cart.length > 0) setSync('Az iPad a „Bevásárlás kész” után frissül', 'var(--pending)');
     else setSync('Szinkronban a konyhai iPaddel', 'var(--accent)');
   }
@@ -1068,6 +1093,7 @@
     write()
       .withSuccessHandler(function () {
         delete S.listBusy[id];
+        saveData();
         render();
       })
       .withFailureHandler(function (err) {
@@ -1119,6 +1145,7 @@
         S.data.products.forEach(function (p) {
           if (ids.indexOf(p.id) !== -1) { p.have = true; p.missingSince = 0; }
         });
+        saveData();
         note(ids.length + ' tétel bekerült a kamrába', 'A konyhai iPaden ezek már „van itthon” jelöléssel szerepelnek.', false);
         render();
       })
@@ -1181,7 +1208,7 @@
     render();
     if (undoable) toast(removed.name + ' törölve a kamrából', function () { restoreProduct(removed); });
     write()
-      .withSuccessHandler(function () {})
+      .withSuccessHandler(function () { saveData(); })
       .withFailureHandler(function (err) {
         hideToast();
         S.data.products.splice(Math.min(idx, S.data.products.length), 0, removed);
@@ -1197,6 +1224,7 @@
     write()
       .withSuccessHandler(function (product) {
         if (product) S.data.products.push(product);
+        saveData();
         render();
       })
       .withFailureHandler(function (err) {
@@ -1250,6 +1278,7 @@
       .withSuccessHandler(function (product) {
         S.adding = false;
         S.data.products.push(product);
+        saveData();
         S.newOpen = false;
         S.query = product.name;
         S.newName = '';
@@ -1402,6 +1431,7 @@
     if (!document.hidden) load();
   });
 
+  if (S.data) render();
   load();
   setInterval(function () { if (!document.hidden) load(); }, REFRESH_MS);
 })();
