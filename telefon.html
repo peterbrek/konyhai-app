@@ -8,73 +8,96 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bevásárlás">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#F4F2EE" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151413" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <link rel="apple-touch-icon" href="ikon-telefon.png">
 <title>Bevásárlás</title>
 <style>
-  /* Színek: világos alapértelmezés, sötét a telefon beállítása szerint. */
+  /* iOS-rendszerszínek: világos alapértelmezés, sötét a telefon beállítása szerint. */
   :root {
     color-scheme: light dark;
-    --ground: #F4F2EE;
-    --surface: #FFFFFF;
-    --soft: #FAF9F6;
-    --field: #FFFFFF;
-    --field-line: #CFCAC1;
-    --ink: #1C1917;
-    --muted: #5F5A52;
-    --muted-2: #6B665E;
-    --line: #E4E0D9;
-    --line-strong: #DEDAD3;
-    --divider: #EFECE6;
-    --dash: #A39C90;
-    --accent: #1E5A46;
-    --accent-fill: #1E5A46;
-    --on-accent: #FFFFFF;
-    --count-bg: rgba(255, 255, 255, 0.22);
-    --pending: #B45309;
-    --error: #B42318;
-    --error-text: #B42318;
-    --error-soft: #FDF1EF;
-    --warn-bg: #FBEEDD;
-    --warn-fg: #7A3A0A;
-    --ok-bg: #E7EFEA;
-    --ok-fg: #1E5A46;
-    --seg-bg: #E9E6E0;
-    --seg-on: #FFFFFF;
+    --ground: #F2F2F7;
+    --card: #FFFFFF;
+    --ink: #000000;
+    --ink2: #6C6C70;
+    --ink3: #8E8E93;
+    --placeholder: #6C6C70;
+    --sep: rgba(60, 60, 67, 0.18);
+    --fill: rgba(120, 120, 128, 0.16);
+    --press: rgba(60, 60, 67, 0.1);
+    --ring: #C4C4C9;
+    --tint: #157354;
+    --tint-fill: #157354;
+    --tint-soft: rgba(21, 115, 84, 0.13);
+    --tint-glass: rgba(21, 115, 84, 0.93);
+    --on-tint: #FFFFFF;
+    --orange: #A84A00;
+    --orange-soft: rgba(255, 149, 0, 0.16);
+    --orange-dot: #FF9500;
+    --red: #C9251C;
+    --red-fill: #E0281F;
+    --red-soft: rgba(224, 40, 31, 0.08);
+    --sheet: #F2F2F7;
+    --sheet-card: #FFFFFF;
+    /* Üveg (Liquid Glass): csak a lebegő vezérlőkön, a tartalom tömör kártyákon marad. */
+    --glass: rgba(255, 255, 255, 0.62);
+    --glass-strong: rgba(255, 255, 255, 0.8);
+    --glass-edge: linear-gradient(145deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.35) 32%, rgba(255, 255, 255, 0.25) 62%, rgba(255, 255, 255, 0.95));
+    --glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.12), 0 1px 4px rgba(0, 0, 0, 0.07);
+    --tint-edge: linear-gradient(145deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.08) 35%, rgba(255, 255, 255, 0.05) 65%, rgba(255, 255, 255, 0.4));
+    --lens: rgba(120, 120, 128, 0.18);
+    --fade: rgba(242, 242, 247, 0.92);
+    --fade-0: rgba(242, 242, 247, 0);
+    --dim: rgba(0, 0, 0, 0.3);
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --spring: cubic-bezier(0.32, 1.28, 0.6, 1);
+    --ease: cubic-bezier(0.32, 0.72, 0, 1);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --ground: #151413;
-      --surface: #232120;
-      --soft: #1B1A18;
-      --field: #151413;
-      --field-line: #4A4640;
-      --ink: #F2EFEA;
-      --muted: #ABA49A;
-      --muted-2: #8F887E;
-      --line: #3A3733;
-      --line-strong: #46423D;
-      --divider: #2E2C29;
-      --dash: #7A7368;
-      --accent: #6CC9A3;
-      --accent-fill: #2B7A5C;
-      --on-accent: #FFFFFF;
-      --count-bg: rgba(255, 255, 255, 0.2);
-      --pending: #E8A25C;
-      --error: #C8372A;
-      --error-text: #F28B80;
-      --error-soft: #3A1E1B;
-      --warn-bg: #3A2A1C;
-      --warn-fg: #F2C9A0;
-      --ok-bg: #1D3329;
-      --ok-fg: #8FD9B6;
-      --seg-bg: #2A2825;
-      --seg-on: #3A3733;
+      --ground: #000000;
+      --card: #1C1C1E;
+      --ink: #FFFFFF;
+      --ink2: #A1A1A8;
+      --ink3: #8E8E93;
+      --placeholder: #A1A1A8;
+      --sep: rgba(120, 120, 128, 0.36);
+      --fill: rgba(120, 120, 128, 0.32);
+      --press: rgba(255, 255, 255, 0.09);
+      --ring: #5A5A5F;
+      --tint: #4CD3A0;
+      --tint-fill: #1A7F5B;
+      --tint-soft: rgba(76, 211, 160, 0.18);
+      --tint-glass: rgba(26, 127, 91, 0.92);
+      --orange: #FFB340;
+      --orange-soft: rgba(255, 159, 10, 0.2);
+      --orange-dot: #FF9F0A;
+      --red: #FF6961;
+      --red-fill: #D9342B;
+      --red-soft: rgba(255, 69, 58, 0.16);
+      --sheet: #1C1C1E;
+      --sheet-card: #2C2C2E;
+      --glass: rgba(44, 44, 48, 0.62);
+      --glass-strong: rgba(50, 50, 54, 0.84);
+      --glass-edge: linear-gradient(145deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.08) 32%, rgba(255, 255, 255, 0.05) 62%, rgba(255, 255, 255, 0.28));
+      --glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+      --lens: rgba(255, 255, 255, 0.14);
+      --fade: rgba(0, 0, 0, 0.88);
+      --fade-0: rgba(0, 0, 0, 0);
+      --dim: rgba(0, 0, 0, 0.55);
     }
   }
+  /* Csökkentett átlátszóságnál vagy nagyobb kontrasztnál tömör felületek. */
+  @media (prefers-reduced-transparency: reduce) {
+    :root { --glass: var(--card); --glass-strong: var(--card); --tint-glass: var(--tint-fill); }
+  }
+  @media (prefers-contrast: more) {
+    :root { --glass: var(--card); --glass-strong: var(--card); --tint-glass: var(--tint-fill); --ink2: var(--ink); --placeholder: var(--ink); }
+  }
+
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   html, body {
@@ -82,302 +105,388 @@
     background: var(--ground);
     color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 22px;
     -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
   }
-  button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  body { min-height: 100vh; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  body.sheet-open { overflow: hidden; }
+  button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  input { font: inherit; -webkit-user-select: text; user-select: text; }
+  p, h1, h2 { margin: 0; }
   svg { display: block; }
+  :focus-visible { outline: 3px solid var(--tint); outline-offset: 2px; }
 
-  .wrap { max-width: 560px; margin: 0 auto; padding: 16px 20px 128px; display: grid; grid-gap: 24px; }
-  .wrap.is-edit { padding-bottom: 112px; }
-
-  header { display: grid; grid-gap: 8px; }
-  .topline { min-height: 44px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; grid-gap: 12px; }
-  .sync { margin: 0; display: grid; grid-template-columns: 8px minmax(0, 1fr); align-items: center; grid-gap: 8px; font-size: 14px; color: var(--muted); }
-  .sync.no-dot { grid-template-columns: minmax(0, 1fr); }
-  .dot { width: 8px; height: 8px; border-radius: 4px; background: var(--accent); }
-  .link-btn { height: 44px; padding: 0 2px 0 12px; border: 0; background: transparent; color: var(--accent); font-size: 17px; font-weight: 600; }
-  .link-btn.is-strong { font-weight: 700; }
-  h1 { margin: 0; font-size: 34px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
-  .sub { margin: 2px 0 0; font-size: 16px; line-height: 1.45; color: var(--muted); }
-  .progress-text { margin: 2px 0 0; font-size: 17px; font-weight: 600; color: var(--muted); }
-  .bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
-  .bar div { height: 8px; border-radius: 4px; background: var(--accent-fill); width: 0; -webkit-transition: width 200ms ease-out; transition: width 200ms ease-out; }
-
-  .note {
-    padding: 14px 6px 14px 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line);
-    display: grid; grid-template-columns: 28px minmax(0, 1fr) 44px; grid-gap: 12px; align-items: start;
+  /* Üveg felület: homályosítás és vékony, a fényt megtörő perem */
+  .glass {
+    background: var(--glass); box-shadow: var(--glass-shadow);
+    -webkit-backdrop-filter: blur(18px) saturate(190%); backdrop-filter: blur(18px) saturate(190%);
   }
-  .note-icon { width: 28px; height: 28px; margin-top: 1px; border-radius: 14px; background: var(--accent-fill); display: grid; align-items: center; justify-items: center; }
-  .note.is-error .note-icon { background: var(--error); }
-  .note-icon svg { width: 16px; height: 16px; }
-  .note-title { margin: 3px 0 2px; font-size: 17px; font-weight: 700; }
-  .note-body { margin: 0; font-size: 15px; line-height: 1.4; color: var(--muted); }
-  .note-close { width: 44px; height: 44px; margin-top: -8px; padding: 0; border: 0; background: transparent; color: var(--muted); display: grid; align-items: center; justify-items: center; }
-  .note-close svg { width: 20px; height: 20px; }
-
-  .card { border-radius: 16px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
-  .empty { padding: 28px 24px; display: grid; grid-gap: 6px; }
-  .empty p { margin: 0; }
-  .empty .big { font-size: 20px; font-weight: 700; }
-  .empty .small { font-size: 16px; line-height: 1.45; color: var(--muted); }
-
-  .sections { display: grid; grid-gap: 24px; }
-  section { display: grid; grid-gap: 8px; }
-  .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; padding: 0 4px; }
-  .sec-head h2 { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-  .sec-head span { font-size: 14px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
-
-  /* Bevásárlólista sorai */
-  .row {
-    width: 100%; min-height: 56px; padding: 10px 16px; border: 0; border-top: 1px solid var(--divider); background: transparent;
-    display: grid; grid-template-columns: 26px minmax(0, 1fr); align-items: center; grid-gap: 14px;
-    text-align: left; font-size: 19px; font-weight: 500; color: var(--ink);
+  .glass::before {
+    content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; padding: 1px; border-radius: inherit; background: var(--glass-edge); pointer-events: none;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
   }
-  .row:first-child { border-top: 0; }
-  .ring { width: 26px; height: 26px; border-radius: 13px; border: 2px solid var(--dash); }
-  .tick { width: 26px; height: 26px; border-radius: 13px; background: var(--accent-fill); display: grid; align-items: center; justify-items: center; }
-  .tick svg { width: 16px; height: 16px; }
-  .row.is-checked { color: var(--muted-2); }
-  .row.is-checked .label { text-decoration: line-through; }
+  .glass.is-tinted { background: var(--tint-glass); color: var(--on-tint); }
+  .glass.is-tinted::before { background: var(--tint-edge); }
 
-  /* Szerkesztő mód sorai */
-  .erow {
-    min-height: 52px; padding: 0 12px 0 4px; border-top: 1px solid var(--divider);
-    display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; grid-gap: 4px;
-  }
-  .erow:first-child { border-top: 0; }
-  .erow.is-confirm { background: var(--error-soft); padding-right: 8px; }
-  .erow .name { font-size: 18px; }
-  .erow.is-confirm .name { font-weight: 600; }
-  .del-btn { width: 44px; height: 44px; padding: 0; border: 0; background: transparent; display: grid; align-items: center; justify-items: center; }
-  .del-dot { width: 24px; height: 24px; border-radius: 12px; background: var(--error); display: grid; align-items: center; justify-items: center; }
-  .del-dot svg { width: 14px; height: 14px; -webkit-transition: transform 150ms ease; transition: transform 150ms ease; }
-  .erow.is-confirm .del-dot svg { -webkit-transform: rotate(90deg); transform: rotate(90deg); }
-  .list-btn {
-    height: 36px; padding: 0 12px 0 9px; border: 1.5px solid var(--accent); border-radius: 18px; background: transparent; color: var(--accent);
-    display: grid; grid-auto-flow: column; align-items: center; grid-gap: 4px; font-size: 14px; font-weight: 700; white-space: nowrap;
-  }
-  .list-btn svg { width: 16px; height: 16px; }
-  .list-btn.is-on { border-color: var(--accent-fill); background: var(--accent-fill); color: var(--on-accent); }
-  .list-btn:disabled { opacity: 0.6; }
-  .confirm-del { height: 38px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--error); color: #FFFFFF; font-size: 15px; font-weight: 700; }
-  .check-line { display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: center; grid-gap: 10px; font-size: 16px; cursor: pointer; }
-  .check-line input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent-fill); }
-  .form-error { margin: 0; font-size: 15px; font-weight: 600; color: var(--error-text); }
-  .form-actions { display: grid; grid-auto-flow: column; justify-content: end; grid-gap: 10px; }
-  .btn-secondary { height: 44px; padding: 0 18px; border: 2px solid var(--line-strong); border-radius: 12px; background: var(--surface); color: var(--ink); font-size: 16px; font-weight: 600; }
-  .btn-primary { height: 44px; padding: 0 20px; border: 0; border-radius: 12px; background: var(--accent-fill); color: var(--on-accent); font-size: 16px; font-weight: 700; }
-  .btn-primary:disabled, .btn-secondary:disabled { opacity: 0.6; cursor: default; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: calc(var(--safe-top) + 62px) 16px calc(var(--safe-bottom) + 176px); }
+  .wrap.is-edit { padding-top: calc(var(--safe-top) + 76px); padding-bottom: calc(var(--safe-bottom) + 112px); }
 
-  /* Szerkesztés: kereső */
-  .search-bar { position: -webkit-sticky; position: sticky; top: 0; z-index: 5; margin: -14px -20px -12px; padding: 8px 20px 12px; background: var(--ground); }
-  .search {
-    height: 52px; padding: 0 4px 0 14px; border: 2px solid var(--field-line); border-radius: 14px; background: var(--field);
-    display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; grid-gap: 10px; cursor: text;
+  /* Az iOS 26 Safari a felső szélen lévő rögzített elem háttérszínével festi az állapotsort.
+     Ez a csík mindig legfelül van, a színe a háttéré, de a background-clip: text miatt nem látszik. */
+  .status-strip { position: fixed; top: 0; left: 0; right: 0; height: 11px; z-index: 100; pointer-events: none; background-color: var(--ground); -webkit-background-clip: text; background-clip: text; }
+
+  /* Felső sáv: görgetéskor a tartalom elhomályosodva fut el alatta, a gombok üvegkapszulák */
+  .edge-top {
+    position: fixed; top: 0; left: 0; right: 0; height: calc(var(--safe-top) + 76px); z-index: 10; pointer-events: none; opacity: 0;
+    background-image: linear-gradient(to bottom, var(--fade), var(--fade) 45%, var(--fade-0));
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent); mask-image: linear-gradient(to bottom, #000 60%, transparent);
+    -webkit-transition: opacity 180ms ease; transition: opacity 180ms ease;
   }
-  .search:focus-within, .search.has-q { border-color: var(--accent); }
-  .search > svg { width: 22px; height: 22px; color: var(--muted); }
+  .is-scrolled .edge-top { opacity: 1; }
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 11; max-width: 560px; min-height: calc(var(--safe-top) + 52px); margin: 0 auto; padding: calc(var(--safe-top) + 8px) 16px 0;
+    display: flex; align-items: center; justify-content: flex-end; pointer-events: none;
+  }
+  .topbar > * { pointer-events: auto; }
+  .bar-btn {
+    position: relative; flex: none; height: 44px; padding: 0 16px; border: 0; border-radius: 22px; color: var(--ink); font-size: 17px; font-weight: 500;
+    -webkit-transition: -webkit-transform 260ms var(--spring); transition: transform 260ms var(--spring);
+  }
+  .bar-btn:active { -webkit-transform: scale(1.07); transform: scale(1.07); }
+  .bar-btn.is-tinted { font-weight: 600; }
+  .bar-btn.is-round { width: 44px; padding: 0; display: grid; align-items: center; justify-items: center; }
+  .bar-btn.is-round svg { width: 22px; height: 22px; }
+  .bar-btn:disabled { opacity: 0.6; cursor: default; }
+  #backBtn { margin-right: auto; }
+  #backBtn svg { margin-left: -2px; }
+  .inline-title {
+    position: absolute; left: 20px; right: 150px; bottom: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: 17px; font-weight: 600; opacity: 0; -webkit-transform: translateY(8px); transform: translateY(8px); pointer-events: none;
+    -webkit-transition: opacity 180ms ease, -webkit-transform 240ms var(--ease); transition: opacity 180ms ease, transform 240ms var(--ease);
+  }
+  .inline-title.is-wide { left: 72px; right: 72px; text-align: center; }
+  .has-inline-title .inline-title { opacity: 1; -webkit-transform: none; transform: none; }
+
+  /* Nagy cím, alcím, haladás */
+  h1, .rtitle { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+  .head { padding: 0 4px; }
+  .sync { margin-top: 2px; display: flex; align-items: center; font-size: 15px; line-height: 20px; color: var(--ink2); }
+  .dot { flex: none; width: 8px; height: 8px; margin-right: 7px; border-radius: 4px; background: var(--tint); }
+  .sub { margin-top: 10px; font-size: 15px; line-height: 20px; color: var(--ink2); }
+  #progress { margin-top: 16px; }
+  .progress-text { font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .bar { height: 6px; margin-top: 8px; border-radius: 3px; background: var(--fill); overflow: hidden; }
+  .bar div { height: 6px; border-radius: 3px; background: var(--tint-fill); width: 0; -webkit-transition: width 420ms var(--ease); transition: width 420ms var(--ease); }
+  #list { margin-top: 26px; }
+  .wrap.is-edit #list, .wrap.is-detail #list { margin-top: 0; }
+
+  /* Csoportosított lista */
+  .sections > * + * { margin-top: 28px; }
+  .sec-head { margin-bottom: 8px; padding: 0 16px; display: flex; align-items: baseline; justify-content: space-between; font-size: 15px; line-height: 20px; color: var(--ink2); }
+  .sec-head h2 { min-width: 0; font-size: 15px; line-height: 20px; font-weight: 600; }
+  .sec-head span { flex: none; margin-left: 12px; font-variant-numeric: tabular-nums; }
+  .card { border-radius: 26px; background: var(--card); overflow: hidden; }
+
+  /* Közös sorforma; az elválasztó a szövegnél kezdődik */
+  .row, .erow, .rrow, .irow, .add-new, .cat-opt, .switch-row {
+    position: relative; width: 100%; margin: 0; padding: 0 16px; border: 0; background: transparent; color: var(--ink);
+    display: flex; align-items: center; text-align: left; font-size: 17px; line-height: 22px;
+  }
+  .row + .row::before, .erow + .erow::before, .rrow + .rrow::before, .irow + .irow::before, .erow + .add-new::before, .cat-opt + .cat-opt::before {
+    content: ''; position: absolute; top: 0; left: 56px; right: 16px; height: 1px; background: var(--sep); -webkit-transform: scaleY(0.5); transform: scaleY(0.5); -webkit-transform-origin: 0 0; transform-origin: 0 0;
+  }
+  .rrow + .rrow::before, .cat-opt + .cat-opt::before { left: 16px; }
+  button.row:active, button.rrow:active, button.irow:active, .add-new:active, .cat-opt:active { background: var(--press); }
+
+  /* Bevásárlólista */
+  .row { min-height: 52px; padding-top: 11px; padding-bottom: 11px; }
+  .label { min-width: 0; overflow-wrap: anywhere; }
+  .ring, .tick { flex: none; width: 26px; height: 26px; margin-right: 14px; border-radius: 13px; }
+  .ring { border: 1.75px solid var(--ring); }
+  .tick { background: var(--tint-fill); display: grid; align-items: center; justify-items: center; }
+  .tick svg { width: 15px; height: 15px; }
+  .row.is-checked { color: var(--ink2); }
+
+  /* Szerkesztés: kereső a felső sávban */
+  #searchBar { flex: 1; min-width: 0; margin-right: 10px; }
+  .search { position: relative; height: 48px; padding: 0 4px 0 15px; border-radius: 24px; display: flex; align-items: center; cursor: text; }
+  .search > svg { flex: none; width: 20px; height: 20px; margin-right: 8px; }
   .search input {
-    width: 100%; min-width: 0; height: 44px; padding: 0; border: 0; background: transparent; color: var(--ink);
-    font: inherit; font-size: 18px; -webkit-appearance: none; appearance: none; border-radius: 0;
+    flex: 1; width: 100%; min-width: 0; height: 48px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--ink); caret-color: var(--tint);
+    font-size: 17px; -webkit-appearance: none; appearance: none;
   }
   .search input:focus { outline: none; }
-  .search input::placeholder { color: var(--muted-2); }
+  .search input::-webkit-input-placeholder { color: var(--placeholder); opacity: 1; }
+  .search input::placeholder { color: var(--placeholder); opacity: 1; }
   .search input::-webkit-search-cancel-button, .search input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
-  .search-clear { width: 40px; height: 40px; padding: 0; border: 0; background: transparent; display: grid; align-items: center; justify-items: center; }
-  .search-clear span { width: 22px; height: 22px; border-radius: 11px; background: var(--dash); display: grid; align-items: center; justify-items: center; }
-  .search-clear svg { width: 12px; height: 12px; }
-  .search-clear[hidden] { display: none !important; }
-  .info { padding: 22px 20px; display: grid; grid-gap: 6px; }
-  .info p { margin: 0; }
-  .info .big { font-size: 19px; font-weight: 700; }
-  .info .small { font-size: 16px; line-height: 1.45; color: var(--muted); }
-  .info .count-line { margin-top: 6px; font-size: 15px; color: var(--muted); }
-  .info .count-line strong { color: var(--ink); }
-  .info .btn-primary { margin-top: 10px; height: 52px; border-radius: 14px; font-size: 17px; display: grid; grid-auto-flow: column; justify-content: center; align-items: center; grid-gap: 8px; }
-  .info .btn-primary svg { width: 18px; height: 18px; }
+  .search-clear { flex: none; width: 40px; height: 44px; padding: 0; border: 0; background: transparent; display: grid; align-items: center; justify-items: center; }
+  .search-clear span { width: 20px; height: 20px; border-radius: 10px; background: var(--ink3); display: grid; align-items: center; justify-items: center; }
+  .search-clear svg { width: 10px; height: 10px; }
+  .is-editing .topbar .bar-btn { height: 48px; border-radius: 24px; }
 
-  .srow { min-height: 62px; padding: 8px 12px 8px 4px; }
-  .sname { min-width: 0; }
-  .sname .name { display: block; line-height: 1.3; }
-  .sname .name b { font-weight: 800; }
-  .scat { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); }
-  .del-ring { width: 22px; height: 22px; border-radius: 11px; border: 2px solid var(--error); display: grid; align-items: center; justify-items: center; }
-  .del-ring svg { width: 12px; height: 12px; -webkit-transition: transform 150ms ease; transition: transform 150ms ease; }
-  .srow.is-confirm { padding-right: 8px; }
-  .srow.is-confirm .del-ring { background: var(--error); }
-  .confirm-actions { display: grid; grid-auto-flow: column; align-items: center; grid-gap: 4px; }
-  .cancel-link { height: 38px; padding: 0 10px; border: 0; background: transparent; color: var(--muted); font-size: 15px; font-weight: 600; }
-  .del-ring { color: var(--error); }
-  .add-new {
-    width: 100%; min-height: 52px; padding: 0 14px; border: 0; border-top: 1px solid var(--divider); background: var(--soft);
-    display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; grid-gap: 12px;
-    text-align: left; color: var(--accent); font-size: 16px; font-weight: 600;
+  /* Üres állapotok */
+  .blank { padding: 44px 24px 24px; text-align: center; }
+  .blank-icon { width: 56px; height: 56px; margin: 0 auto 14px; color: var(--ink3); }
+  .blank-icon svg { width: 56px; height: 56px; }
+  .blank .big { font-size: 22px; line-height: 28px; font-weight: 700; overflow-wrap: anywhere; }
+  .blank .small { max-width: 320px; margin: 6px auto 0; font-size: 15px; line-height: 20px; color: var(--ink2); }
+  .blank .count-line { margin-top: 14px; font-size: 15px; line-height: 20px; color: var(--ink2); }
+  .blank .count-line strong { font-weight: 600; color: var(--ink); }
+  .big-btn {
+    max-width: 100%; min-height: 50px; margin: 22px auto 0; padding: 12px 22px; border: 0; border-radius: 25px; background: var(--tint-fill); color: var(--on-tint);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 17px; line-height: 22px; font-weight: 600; text-align: left; overflow-wrap: anywhere;
+    -webkit-transition: -webkit-transform 260ms var(--spring); transition: transform 260ms var(--spring);
   }
-  .add-dot { width: 24px; height: 24px; border-radius: 12px; background: var(--accent-fill); display: grid; align-items: center; justify-items: center; }
+  .big-btn:active { -webkit-transform: scale(1.03); transform: scale(1.03); }
+  .big-btn svg { flex: none; width: 18px; height: 18px; margin-right: 8px; }
+  .spinner { width: 30px; height: 30px; margin: 0 auto 12px; color: var(--ink3); -webkit-animation: spin 900ms steps(8) infinite; animation: spin 900ms steps(8) infinite; }
+  .spinner svg { width: 30px; height: 30px; }
+  @-webkit-keyframes spin { to { -webkit-transform: rotate(360deg); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Találatok */
+  .erow { min-height: 60px; padding: 8px 14px 8px 8px; }
+  .erow.is-confirm { background: var(--red-soft); padding-right: 10px; }
+  .del-btn { flex: none; width: 40px; height: 44px; margin-right: 8px; padding: 0; border: 0; background: transparent; display: grid; align-items: center; justify-items: center; }
+  .del-dot { width: 24px; height: 24px; border-radius: 12px; background: var(--red-fill); display: grid; align-items: center; justify-items: center; }
+  .del-dot svg { width: 14px; height: 14px; -webkit-transition: -webkit-transform 200ms var(--ease); transition: transform 200ms var(--ease); }
+  .is-confirm .del-dot svg { -webkit-transform: rotate(90deg); transform: rotate(90deg); }
+  .sname { flex: 1; min-width: 0; margin-right: 10px; overflow-wrap: anywhere; }
+  .sname .name { display: block; }
+  .sname .name b { font-weight: 700; }
+  .scat { display: block; margin-top: 1px; font-size: 15px; line-height: 20px; color: var(--ink2); }
+  .list-btn {
+    flex: none; height: 34px; padding: 0 13px 0 10px; border: 0; border-radius: 17px; background: var(--tint-soft); color: var(--tint);
+    display: flex; align-items: center; font-size: 15px; line-height: 20px; font-weight: 600; white-space: nowrap; position: relative;
+    -webkit-transition: -webkit-transform 260ms var(--spring); transition: transform 260ms var(--spring);
+  }
+  /* 44 px-es koppintási terület a kisebb gombokon is */
+  .list-btn::after, .confirm-del::after, .cancel-link::after { content: ''; position: absolute; top: -6px; right: -4px; bottom: -6px; left: -4px; }
+  .list-btn:active { -webkit-transform: scale(1.07); transform: scale(1.07); }
+  .list-btn svg { flex: none; width: 15px; height: 15px; margin-right: 4px; }
+  .list-btn.is-on { background: var(--tint-fill); color: var(--on-tint); }
+  .list-btn:disabled { opacity: 0.6; }
+  .confirm-actions { flex: none; display: flex; align-items: center; }
+  .cancel-link { position: relative; height: 34px; padding: 0 10px; border: 0; background: transparent; color: var(--tint); font-size: 15px; font-weight: 500; }
+  .confirm-del { position: relative; height: 34px; padding: 0 14px; border: 0; border-radius: 17px; background: var(--red-fill); color: #FFFFFF; font-size: 15px; font-weight: 600; }
+  .add-new { min-height: 52px; padding: 11px 16px; color: var(--tint); overflow-wrap: anywhere; }
+  .add-dot { flex: none; width: 24px; height: 24px; margin-right: 16px; border-radius: 12px; background: var(--tint-fill); display: grid; align-items: center; justify-items: center; }
   .add-dot svg { width: 14px; height: 14px; }
 
-  /* Szerkesztés: új termék */
-  .new-form { padding: 18px 16px 16px; display: grid; grid-gap: 16px; }
-  .new-form .form-title { margin: 0; font-size: 20px; font-weight: 800; }
-  .new-form .field { display: grid; grid-gap: 6px; }
-  .field-label { font-size: 14px; font-weight: 600; color: var(--muted); }
-  .new-form input[type="text"] {
-    width: 100%; height: 48px; padding: 0 14px; border: 2px solid var(--field-line); border-radius: 12px; background: var(--field);
-    color: var(--ink); font: inherit; font-size: 18px;
-  }
-  .new-form input[type="text"]:focus { outline: none; border-color: var(--accent); }
-  .cat-pick { margin: 0; padding: 0; border: 0; min-width: 0; }
-  .cat-pick legend { padding: 0; margin-bottom: 6px; }
-  .cat-list { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-  .cat-opt {
-    min-height: 48px; padding: 0 12px; border-top: 1px solid var(--divider); background: var(--surface);
-    display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; grid-gap: 10px; font-size: 16px; font-weight: 500; cursor: pointer;
-  }
-  .cat-opt:first-child { border-top: 0; }
-  .cat-opt input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent-fill); }
-  .cat-opt.is-on { background: var(--ok-bg); font-weight: 700; }
-  .sugg { padding: 2px 8px; border-radius: 10px; background: var(--ok-bg); color: var(--ok-fg); font-size: 12px; font-weight: 700; }
-  .cat-opt.is-on .sugg { background: var(--surface); }
-  .sugg[hidden] { display: none !important; }
-
-  /* Szerkesztés: visszajelzés visszavonással */
-  .toast {
-    position: fixed; left: 16px; right: 16px; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 20;
-    max-width: 528px; margin: 0 auto; padding: 10px 8px 10px 16px; border-radius: 16px; background: #1C1917; color: #FFFFFF;
-    display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; grid-gap: 10px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
-  }
-  .toast-icon { width: 24px; height: 24px; border-radius: 12px; background: #2B7A5C; display: grid; align-items: center; justify-items: center; }
-  .toast-icon svg { width: 14px; height: 14px; }
-  .toast p { margin: 0; font-size: 15px; line-height: 1.35; }
-  .toast button { height: 40px; padding: 0 10px; border: 0; background: transparent; color: #6CC9A3; font-size: 15px; font-weight: 700; }
-  .toast button[hidden] { display: none !important; }
-  @media (prefers-color-scheme: dark) {
-    .toast { background: #F2EFEA; color: #1C1917; }
-    .toast button { color: #1E5A46; }
-  }
-
-  .bottom {
-    position: fixed; left: 0; right: 0; bottom: 0;
-    padding: 12px 20px 24px; padding-bottom: calc(16px + env(safe-area-inset-bottom));
-    background: var(--ground); border-top: 1px solid var(--line);
-  }
-  .finish {
-    display: grid; grid-auto-flow: column; justify-content: center; align-items: center; grid-gap: 10px;
-    width: 100%; max-width: 520px; height: 56px; margin: 0 auto; border: 0; border-radius: 16px;
-    background: var(--accent-fill); color: var(--on-accent); font-size: 19px; font-weight: 700;
-  }
-  .finish:disabled { background: var(--line); color: var(--muted); cursor: default; }
-  .count {
-    min-width: 28px; height: 28px; padding: 0 8px; border-radius: 14px; background: var(--count-bg);
-    display: grid; align-items: center; justify-items: center; font-size: 15px; font-variant-numeric: tabular-nums;
-  }
-  .loading { margin: 0; font-size: 17px; color: var(--muted); }
-
-  /* Lista / Receptek váltó */
-  .tabs { margin-top: 6px; padding: 3px; border-radius: 12px; background: var(--seg-bg); display: grid; grid-template-columns: 1fr 1fr; grid-gap: 3px; }
-  .tabs button { height: 38px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-size: 16px; font-weight: 600; }
-  .tabs button[aria-selected="true"] { background: var(--seg-on); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
-
-  /* Receptlista */
-  .rrow {
-    width: 100%; min-height: 60px; padding: 10px 12px 10px 16px; border: 0; border-top: 1px solid var(--divider); background: transparent;
-    display: grid; grid-template-columns: minmax(0, 1fr) auto 14px; align-items: center; grid-gap: 10px;
-    text-align: left; color: var(--ink);
-  }
-  .rrow:first-child { border-top: 0; }
-  .rname { display: block; font-size: 18px; font-weight: 600; line-height: 1.3; }
-  .rinfo { display: block; margin-top: 2px; font-size: 14px; line-height: 1.35; color: var(--muted); }
-  .chip {
-    height: 28px; padding: 0 10px; border-radius: 14px; display: grid; grid-auto-flow: column; align-items: center; grid-gap: 4px;
-    font-size: 13px; font-weight: 700; white-space: nowrap;
-  }
-  .chip svg { width: 14px; height: 14px; }
-  .chip.ok { background: var(--accent-fill); color: var(--on-accent); }
-  .chip.miss { border: 1.5px solid var(--pending); color: var(--pending); }
-  .chev { color: var(--dash); }
-  .chev svg { width: 14px; height: 14px; }
+  /* Receptek */
+  .rrow { min-height: 60px; padding-top: 11px; padding-bottom: 11px; }
+  .rtext { flex: 1; min-width: 0; margin-right: 10px; overflow-wrap: anywhere; }
+  .rname, .rinfo { display: block; }
+  .rinfo { margin-top: 1px; font-size: 15px; line-height: 20px; color: var(--ink2); }
+  .chip { flex: none; height: 26px; padding: 0 10px; border-radius: 13px; display: flex; align-items: center; font-size: 13px; line-height: 18px; font-weight: 600; white-space: nowrap; }
+  .chip svg { width: 12px; height: 12px; margin-right: 4px; }
+  .chip.ok { background: var(--tint-soft); color: var(--tint); }
+  .chip.miss { background: var(--orange-soft); color: var(--orange); }
+  .chev { flex: none; margin-left: 8px; margin-right: -4px; color: var(--ink3); opacity: 0.7; }
+  .chev svg { width: 15px; height: 15px; }
 
   /* Recept részletei */
-  .detail { display: grid; grid-gap: 16px; }
-  .back { justify-self: start; height: 44px; padding: 0 12px 0 0; border: 0; background: transparent; color: var(--accent);
-    display: grid; grid-auto-flow: column; align-items: center; grid-gap: 4px; font-size: 17px; font-weight: 600; }
-  .back svg { width: 18px; height: 18px; }
-  .rtitle { margin: -4px 0 0; font-size: 26px; line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; }
-  .rnotice { margin: 0; padding: 12px 14px; border-radius: 14px; font-size: 15px; line-height: 1.4; }
-  .rnotice.ok { background: var(--ok-bg); color: var(--ok-fg); font-weight: 600; }
-  .rnotice.miss { background: var(--warn-bg); color: var(--warn-fg); }
-  .hint { margin: -6px 4px 0; font-size: 14px; line-height: 1.4; color: var(--muted); }
-  .irow {
-    width: 100%; min-height: 56px; padding: 8px 12px 8px 14px; border: 0; border-top: 1px solid var(--divider); background: transparent;
-    display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; grid-gap: 12px;
-    text-align: left; color: var(--ink);
+  .detail > * + * { margin-top: 28px; }
+  .rtitle { padding: 0 4px; }
+  .detail > .rnotice { margin-top: 14px; }
+  .detail > .hint { margin-top: 12px; }
+  .rnotice { padding: 13px 16px; border-radius: 22px; font-size: 15px; line-height: 20px; }
+  .rnotice strong { font-weight: 600; }
+  .rnotice.ok { background: var(--tint-soft); color: var(--tint); font-weight: 600; }
+  .rnotice.miss { background: var(--orange-soft); color: var(--orange); }
+  .hint { padding: 0 16px; font-size: 13px; line-height: 18px; color: var(--ink2); }
+  .irow { min-height: 56px; padding-top: 9px; padding-bottom: 9px; }
+  .itext { flex: 1; min-width: 0; margin-right: 10px; overflow-wrap: anywhere; }
+  .iname, .iqty { display: block; }
+  .iqty { margin-top: 1px; font-size: 15px; line-height: 20px; color: var(--ink2); }
+  .irow.is-cart .iname { color: var(--ink2); }
+  .itag { flex: none; font-size: 15px; line-height: 20px; }
+  .itag.miss { color: var(--orange); }
+  .itag.cart { color: var(--tint); }
+  .itag.unk { color: var(--ink2); }
+  .have-dot { flex: none; width: 26px; height: 26px; margin-right: 14px; border-radius: 13px; background: var(--fill); color: var(--ink2); display: grid; align-items: center; justify-items: center; }
+  .have-dot svg { width: 14px; height: 14px; }
+  .udot { flex: none; width: 8px; height: 8px; margin: 0 23px 0 9px; border-radius: 4px; background: var(--ink3); }
+  .steps { margin: 0; padding: 16px 18px 16px 42px; }
+  .steps li + li { margin-top: 12px; }
+  .steps li::marker { color: var(--ink2); font-variant-numeric: tabular-nums; }
+
+  /* Alul lebegő üveg: a „Bevásárlás kész” kapszula és a fülsáv */
+  .bottom {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 12; padding: 30px 20px calc(max(var(--safe-bottom), 20px) - 2px);
+    display: flex; flex-direction: column; align-items: center; pointer-events: none;
+    background-image: linear-gradient(to top, var(--fade), var(--fade-0));
   }
-  .irow:first-child { border-top: 0; }
-  .iname { display: block; font-size: 17px; line-height: 1.3; }
-  .iqty { display: block; margin-top: 1px; font-size: 14px; line-height: 1.3; color: var(--muted); }
-  .irow.is-cart .iname { color: var(--muted-2); }
-  .itag { font-size: 13px; font-weight: 700; white-space: nowrap; }
-  .itag.miss { color: var(--pending); }
-  .itag.cart { color: var(--accent); }
-  .itag.unk { color: var(--muted); font-weight: 600; }
-  .have-dot { width: 26px; height: 26px; border-radius: 13px; background: var(--line); color: var(--muted); display: grid; align-items: center; justify-items: center; }
-  .have-dot svg { width: 15px; height: 15px; }
-  .udot { width: 8px; height: 8px; border-radius: 4px; background: var(--dash); justify-self: center; }
-  .steps { margin: 0; padding: 14px 16px 14px 40px; display: grid; grid-gap: 10px; font-size: 16px; line-height: 1.5; }
+  .bottom > * { pointer-events: auto; }
+  .finish {
+    position: relative; width: 100%; max-width: 420px; height: 52px; margin-bottom: 10px; padding: 0 20px; border: 0; border-radius: 26px;
+    display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600;
+    -webkit-transition: -webkit-transform 260ms var(--spring); transition: transform 260ms var(--spring);
+    -webkit-animation: rise 380ms var(--spring); animation: rise 380ms var(--spring);
+  }
+  .finish:active { -webkit-transform: scale(1.02); transform: scale(1.02); }
+  .count { min-width: 26px; height: 26px; margin-left: 10px; padding: 0 8px; border-radius: 13px; background: rgba(255, 255, 255, 0.24); display: grid; align-items: center; justify-items: center; font-size: 15px; font-variant-numeric: tabular-nums; }
+  @-webkit-keyframes rise { from { opacity: 0; -webkit-transform: translateY(24px) scale(0.96); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px) scale(0.96); } }
+  .tabs { position: relative; width: 236px; height: 62px; padding: 4px; border-radius: 31px; display: flex; }
+  .tabs button {
+    position: relative; flex: 1; min-width: 0; padding: 0; border: 0; border-radius: 27px; background: transparent; color: var(--ink);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; line-height: 13px; font-weight: 500;
+    -webkit-transition: color 200ms ease; transition: color 200ms ease;
+  }
+  .tabs button svg { width: 26px; height: 26px; margin-bottom: 2px; }
+  .tabs button[aria-selected="true"] { color: var(--tint); font-weight: 600; }
+  .lens {
+    position: absolute; top: 4px; bottom: 4px; left: 4px; width: 114px; border-radius: 27px; background: var(--lens);
+    -webkit-transition: -webkit-transform 420ms var(--spring); transition: transform 420ms var(--spring);
+  }
+  .tabs.at-1 .lens { -webkit-transform: translateX(114px); transform: translateX(114px); }
+
+  /* Értesítés felül, visszavonható üzenet alul */
+  .note {
+    position: fixed; top: calc(var(--safe-top) + 62px); left: 12px; right: 12px; z-index: 30; max-width: 528px; margin: 0 auto; padding: 14px 4px 14px 14px; border-radius: 26px;
+    display: flex; align-items: flex-start; background: var(--glass-strong);
+    -webkit-animation: drop 420ms var(--spring); animation: drop 420ms var(--spring);
+  }
+  .note > div { flex: 1; min-width: 0; padding-top: 2px; }
+  .note-icon, .toast-icon { flex: none; border-radius: 50%; background: var(--tint-fill); display: grid; align-items: center; justify-items: center; }
+  .note-icon { width: 28px; height: 28px; margin-right: 12px; }
+  .note.is-error .note-icon { background: var(--red-fill); }
+  .note-icon svg { width: 16px; height: 16px; }
+  .note-title { font-size: 15px; line-height: 20px; font-weight: 600; }
+  .note-body { margin-top: 1px; font-size: 15px; line-height: 20px; }
+  .note-close { flex: none; width: 44px; height: 44px; margin: -8px 0; padding: 0; border: 0; background: transparent; color: var(--ink2); display: grid; align-items: center; justify-items: center; }
+  .note-close svg { width: 16px; height: 16px; }
+  @-webkit-keyframes drop { from { opacity: 0; -webkit-transform: translateY(-28px) scale(0.96); } }
+  @keyframes drop { from { opacity: 0; transform: translateY(-28px) scale(0.96); } }
+  .toast {
+    position: fixed; left: 16px; right: 16px; bottom: calc(max(var(--safe-bottom), 20px) + 4px); z-index: 20; max-width: 528px; min-height: 56px; margin: 0 auto; padding: 8px 6px 8px 14px; border-radius: 28px;
+    display: flex; align-items: center; background: var(--glass-strong);
+    -webkit-animation: rise 380ms var(--spring); animation: rise 380ms var(--spring);
+  }
+  .toast-icon { width: 24px; height: 24px; margin-right: 10px; }
+  .toast-icon svg { width: 14px; height: 14px; }
+  .toast p { flex: 1; min-width: 0; font-size: 15px; line-height: 20px; }
+  .toast button { flex: none; height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--tint); font-size: 15px; font-weight: 600; }
+
+  /* Új termék: alulról felcsúszó lap. A sötétítés a lap árnyéka, nem külön réteg (iOS 26 állapotsor). */
+  .sheet { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 40; }
+  .panel {
+    position: absolute; left: 0; right: 0; bottom: 0; max-width: 560px; max-height: calc(100% - var(--safe-top) - 12px); margin: 0 auto; padding: 0 16px calc(max(var(--safe-bottom), 20px) + 8px);
+    overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; border-radius: 34px 34px 0 0; background: var(--sheet); box-shadow: 0 0 0 200vmax var(--dim);
+    -webkit-animation: slide-up 420ms var(--ease); animation: slide-up 420ms var(--ease);
+  }
+  @-webkit-keyframes slide-up { from { -webkit-transform: translateY(100%); box-shadow: 0 0 0 200vmax rgba(0, 0, 0, 0); } }
+  @keyframes slide-up { from { transform: translateY(100%); box-shadow: 0 0 0 200vmax rgba(0, 0, 0, 0); } }
+  .sheet .card { background: var(--sheet-card); }
+  .sheet-head { position: relative; margin: 0 -16px; padding: 18px 16px 16px; display: flex; align-items: center; justify-content: space-between; touch-action: none; }
+  .grabber { position: absolute; top: 6px; left: 50%; width: 36px; height: 5px; margin-left: -18px; border-radius: 3px; background: var(--ink3); opacity: 0.5; }
+  .form-title { position: absolute; left: 72px; right: 148px; top: 29px; font-size: 17px; font-weight: 600; text-align: center; }
+  .new-form > * + * { margin-top: 24px; }
+  .new-form > .sheet-head + * { margin-top: 0; }
+  .field { min-height: 52px; padding: 0 16px; display: flex; align-items: center; }
+  .field label { flex: none; margin-right: 16px; }
+  .field input { flex: 1; width: 100%; min-width: 0; height: 52px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--ink); caret-color: var(--tint); font-size: 17px; -webkit-appearance: none; appearance: none; }
+  .field input:focus { outline: none; }
+  .cat-pick { min-width: 0; margin-left: 0; margin-right: 0; margin-bottom: 0; padding: 0; border: 0; }
+  .cat-pick legend { margin-bottom: 8px; padding: 0 16px; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--ink2); }
+  .cat-opt { min-height: 50px; padding-top: 10px; padding-bottom: 10px; cursor: pointer; }
+  .cat-opt input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+  .cat-opt:focus-within { box-shadow: inset 0 0 0 3px var(--tint-soft); }
+  .cat-name { flex: 1; min-width: 0; }
+  .sugg { flex: none; margin-left: 10px; font-size: 15px; color: var(--ink2); }
+  .cat-check { flex: none; width: 20px; height: 20px; margin-left: 10px; color: var(--tint); visibility: hidden; }
+  .cat-check svg { width: 20px; height: 20px; }
+  .cat-opt.is-on .cat-check { visibility: visible; }
+  .switch-row { min-height: 52px; cursor: pointer; }
+  .switch-row span { flex: 1; min-width: 0; margin-right: 12px; }
+  .switch-row input { flex: none; margin: 0; accent-color: var(--tint-fill); }
+  /* Ahol a böngésző nem ismeri a rendszerkapcsolót, ott rajzolt kapcsoló van. */
+  .no-switch .switch-row input { position: relative; width: 63px; height: 28px; border-radius: 14px; background: var(--fill); -webkit-appearance: none; appearance: none; cursor: pointer; -webkit-transition: background 220ms ease; transition: background 220ms ease; }
+  .no-switch .switch-row input::after { content: ''; position: absolute; top: 2px; left: 2px; width: 38px; height: 24px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); -webkit-transition: -webkit-transform 300ms var(--spring); transition: transform 300ms var(--spring); }
+  .no-switch .switch-row input:checked { background: var(--tint-fill); }
+  .no-switch .switch-row input:checked::after { -webkit-transform: translateX(21px); transform: translateX(21px); }
+  .form-error { padding: 0 16px; font-size: 15px; line-height: 20px; color: var(--red); }
+  .new-form > .form-error { margin-top: 12px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { -webkit-transition: none !important; transition: none !important; -webkit-animation-duration: 1ms !important; animation-duration: 1ms !important; }
+    .spinner { -webkit-animation-duration: 900ms !important; animation-duration: 900ms !important; }
+  }
 </style>
 </head>
 <body>
+<div class="status-strip" aria-hidden="true"></div>
+<div class="edge-top" aria-hidden="true"></div>
+
+<div id="topbar" class="topbar">
+  <button type="button" id="backBtn" data-back="1" class="bar-btn is-round glass" aria-label="Vissza a receptekhez" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 5 8 12 15 19"></polyline></svg>
+  </button>
+  <p id="inlineTitle" class="inline-title" aria-hidden="true"></p>
+  <div id="searchBar" hidden>
+    <div id="searchBox" class="search glass">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+      <input id="search" type="search" placeholder="Termék keresése" aria-label="Termék keresése" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="search" maxlength="60">
+      <button type="button" id="searchClear" class="search-clear" aria-label="Keresés törlése" hidden><span><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14"></path><path d="M19 5L5 19"></path></svg></span></button>
+    </div>
+  </div>
+  <button type="button" id="modeBtn" class="bar-btn glass" hidden>Szerkesztés</button>
+</div>
+
 <div id="wrap" class="wrap">
-  <header>
-    <div class="topline">
-      <p id="sync" class="sync"><span id="dot" class="dot" aria-hidden="true"></span><span id="syncText">Betöltés…</span></p>
-      <button type="button" id="modeBtn" class="link-btn" hidden>Szerkesztés</button>
-    </div>
+  <header id="head" class="head">
     <h1 id="title">Bevásárlólista</h1>
-    <div id="tabs" class="tabs" role="tablist" hidden>
-      <button type="button" role="tab" id="tabList" data-tab="list" aria-selected="true">Lista</button>
-      <button type="button" role="tab" id="tabRecipes" data-tab="recipes" aria-selected="false">Receptek</button>
-    </div>
+    <p id="sync" class="sync"><span id="dot" class="dot" aria-hidden="true"></span><span id="syncText">Betöltés…</span></p>
     <p id="recipesSub" class="sub" hidden>Mit tudsz megfőzni? A kosárba tett tételek már megvettnek számítanak.</p>
     <div id="progress">
       <p id="progressText" class="progress-text"></p>
-      <div class="bar" style="margin-top:10px"><div id="bar"></div></div>
+      <div class="bar"><div id="bar"></div></div>
     </div>
   </header>
-  <div id="searchBar" class="search-bar" hidden>
-    <div id="searchBox" class="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
-      <input id="search" type="search" placeholder="Termék keresése…" aria-label="Termék keresése" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="60">
-      <button type="button" id="searchClear" class="search-clear" aria-label="Keresés törlése" hidden><span><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></span></button>
-    </div>
-  </div>
-  <div id="note" class="note" role="status" hidden>
-    <span class="note-icon" aria-hidden="true">
-      <svg id="iconOk" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 7"></polyline></svg>
-      <svg id="iconErr" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" style="display:none"><path d="M12 6v8"></path><path d="M12 18h.01"></path></svg>
-    </span>
-    <div>
-      <p id="noteTitle" class="note-title"></p>
-      <p id="noteBody" class="note-body"></p>
-    </div>
-    <button type="button" id="noteClose" class="note-close" aria-label="Értesítés bezárása">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
-    </button>
-  </div>
-  <div id="list"><p class="loading">Betöltés…</p></div>
+  <div id="list"></div>
 </div>
 
-<div id="toast" class="toast" role="status" hidden>
+<div id="note" class="note glass" role="status" hidden>
+  <span class="note-icon" aria-hidden="true">
+    <svg id="iconOk" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 7"></polyline></svg>
+    <svg id="iconErr" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" style="display:none"><path d="M12 6v8"></path><path d="M12 18h.01"></path></svg>
+  </span>
+  <div>
+    <p id="noteTitle" class="note-title"></p>
+    <p id="noteBody" class="note-body"></p>
+  </div>
+  <button type="button" id="noteClose" class="note-close" aria-label="Értesítés bezárása">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
+  </button>
+</div>
+
+<div id="toast" class="toast glass" role="status" hidden>
   <span class="toast-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 7"></polyline></svg></span>
   <p id="toastText"></p>
   <button type="button" id="toastUndo">Visszavonás</button>
 </div>
 
 <div id="bottom" class="bottom">
-  <button type="button" id="finish" class="finish" disabled>Bevásárlás kész</button>
+  <button type="button" id="finish" class="finish glass is-tinted" disabled hidden>Bevásárlás kész</button>
+  <div id="tabs" class="tabs glass" role="tablist" hidden>
+    <span class="lens" aria-hidden="true"></span>
+    <button type="button" role="tab" id="tabList" data-tab="list" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6.5 4.8 8.3 8 4.8"></polyline><polyline points="3 16.5 4.8 18.3 8 14.8"></polyline><path d="M12 6.8h9"></path><path d="M12 16.8h9"></path></svg>
+      <span>Lista</span>
+    </button>
+    <button type="button" role="tab" id="tabRecipes" data-tab="recipes" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v5.2a2.8 2.8 0 0 0 5.6 0V3"></path><path d="M7.8 3v18"></path><path d="M17.2 21v-7.2"></path><path d="M17.2 13.8c-1.9 0-3-1.9-3-5.2S15.4 3 17.2 3s3 2.3 3 5.6-1.100 5.200-3 5.200z"></path></svg>
+      <span>Receptek</span>
+    </button>
+  </div>
 </div>
+
+<div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="formTitle" hidden><div id="panel" class="panel"></div></div>
 
 <script>
 (function () {
@@ -479,11 +588,19 @@
 
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17.5 19 7"></polyline></svg>';
   var MINUS = '<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"></path></svg>';
-  var MINUS_RED = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>';
   var PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M12 6v12"></path><path d="M6 12h12"></path></svg>';
   var PLUS_C = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 6v12"></path><path d="M6 12h12"></path></svg>';
+  var CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>';
+  var BIG_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.800-3.800"></path></svg>';
+  var BIG_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="8 12.400 11 15.300 16.200 9.200"></polyline></svg>';
+  var BIG_BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 5 7.200 4.500 3.500 4.500v13.500c3.700 0 6.500.5 8.500 2 2-1.500 4.800-2 8.500-2V4.500c-3.700 0-6.500.5-8.500 2z"></path><path d="M12 6.500V20"></path></svg>';
+  var BIG_CLOUD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.500a4 4 0 0 1-.6-7.950A6 6 0 0 1 18 9.600a4.500 4.500 0 0 1-.5 8.900z"></path><path d="M12 11.500v2.500"></path><path d="M12 16.300h.01"></path></svg>';
+  var SPINNER = (function () {
+    var spokes = '';
+    for (var i = 0; i < 8; i++) spokes += '<path d="M12 3v4.500" opacity="' + (0.25 + i * 0.1).toFixed(2) + '" transform="rotate(' + (i * 45) + ' 12 12)"></path>';
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">' + spokes + '</svg>';
+  })();
   var CHEVRON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 5 16 12 9 19"></polyline></svg>';
-  var BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 5 8 12 15 19"></polyline></svg>';
   var CHECK_C = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17.5 19 7"></polyline></svg>';
 
   var S = {
@@ -630,39 +747,57 @@
     var editing = S.mode === 'edit';
     var recipesTab = !editing && S.tab === 'recipes';
     if (recipesTab && S.recipe && S.data && !findRecipe(S.recipe)) S.recipe = null;
-    $('wrap').className = 'wrap' + (editing ? ' is-edit' : '');
+    var detail = recipesTab && S.data && S.recipe ? findRecipe(S.recipe) : null;
+    var title = editing ? 'Termékek' : (recipesTab ? 'Receptek' : 'Bevásárlólista');
+    $('wrap').className = 'wrap' + (editing ? ' is-edit' : '') + (detail ? ' is-detail' : '');
+    document.body.classList.toggle('is-editing', editing);
+    $('head').hidden = editing || !!detail;
     $('bottom').hidden = editing;
-    $('progress').hidden = editing || recipesTab;
+    $('progress').hidden = editing || recipesTab || !S.data;
     $('searchBar').hidden = !editing;
-    $('recipesSub').hidden = !recipesTab || !S.data || !!S.recipe;
+    $('recipesSub').hidden = !recipesTab || !S.data || !!detail;
     $('tabs').hidden = editing || !S.data;
+    $('tabs').className = 'tabs glass' + (recipesTab ? ' at-1' : '');
     $('tabList').setAttribute('aria-selected', recipesTab ? 'false' : 'true');
     $('tabRecipes').setAttribute('aria-selected', recipesTab ? 'true' : 'false');
-    $('title').textContent = editing ? 'Termékek' : (recipesTab ? 'Receptek' : 'Bevásárlólista');
+    $('title').textContent = title;
+    $('inlineTitle').textContent = detail ? detail.name : title;
+    $('inlineTitle').className = 'inline-title' + (recipesTab ? ' is-wide' : '');
+    $('backBtn').hidden = !detail;
     $('modeBtn').hidden = !S.data || recipesTab;
     $('modeBtn').textContent = editing ? 'Kész' : 'Szerkesztés';
-    $('modeBtn').className = 'link-btn' + (editing ? ' is-strong' : '');
+    $('modeBtn').className = 'bar-btn glass' + (editing ? ' is-tinted' : '');
 
     if (!S.data) {
-      setSync(S.error ? loadError() : 'Betöltés…', S.error ? 'var(--error)' : 'var(--accent)');
-      $('list').innerHTML = '<p class="loading">' + (S.error ? 'Nem sikerült betölteni a listát.' : 'Betöltés…') + '</p>';
-      return;
-    }
-    if (editing) renderEdit();
+      setSync(S.error ? loadError() : 'Betöltés…', S.error ? 'var(--red-fill)' : 'var(--ink3)');
+      $('finish').hidden = true;
+      $('list').innerHTML = S.error
+        ? blank(BIG_CLOUD, 'Nem sikerült betölteni a listát', '', '<button type="button" class="big-btn" data-retry="1">Újra</button>')
+        : '<div class="blank"><div class="spinner">' + SPINNER + '</div><p class="small">Betöltés…</p></div>';
+    } else if (editing) renderEdit();
     else if (recipesTab) renderRecipes();
     else renderList();
+    renderSheet();
+    updateChrome();
+  }
+
+  /** Üres állapot: nagy ikon, cím, magyarázat, szükség esetén gomb. */
+  function blank(icon, title, text, extra) {
+    return '<div class="blank"><div class="blank-icon">' + icon + '</div><p class="big">' + esc(title) + '</p>' +
+      (text ? '<p class="small">' + esc(text) + '</p>' : '') + (extra || '') + '</div>';
+  }
+
+  // Görgetéskor a felső sáv elhomályosítja a tartalmat, és a nagy cím helyett középen megjelenik a kicsi.
+  function updateChrome() {
+    var big = S.recipe && S.tab === 'recipes' && S.mode !== 'edit' ? document.querySelector('.rtitle') : $('title');
+    var gone = S.mode !== 'edit' && !!big && big.getBoundingClientRect().bottom < $('topbar').getBoundingClientRect().bottom - 8;
+    document.body.classList.toggle('is-scrolled', (window.pageYOffset || 0) > 4);
+    document.body.classList.toggle('has-inline-title', gone);
   }
 
   function setSync(text, color) {
     $('syncText').textContent = text;
-    if (color) {
-      $('sync').className = 'sync';
-      $('dot').style.display = 'block';
-      $('dot').style.background = color;
-    } else {
-      $('sync').className = 'sync no-dot';
-      $('dot').style.display = 'none';
-    }
+    $('dot').style.background = color;
   }
 
   function renderList() {
@@ -689,8 +824,7 @@
     $('bar').style.width = total === 0 ? '0%' : Math.round(done / total * 100) + '%';
 
     if (!secs.length) {
-      $('list').innerHTML = '<div class="card empty"><p class="big">Minden van itthon</p>' +
-        '<p class="small">Ha a konyhai iPaden valamiről lekerül a pipa, itt jelenik meg.</p></div>';
+      $('list').innerHTML = blank(BIG_CHECK, 'Minden van itthon', 'Ha a konyhai iPaden valamiről lekerül a pipa, itt jelenik meg.');
     } else {
       $('list').innerHTML = '<div class="sections">' + secs.map(function (s) {
         var secDone = s.items.filter(function (p) { return inCart(p.id); }).length;
@@ -708,16 +842,17 @@
   }
 
   function updateSync() {
-    if (S.error) setSync(S.fresh ? 'Nincs kapcsolat – a pipák megmaradnak' : (/hozzáférés|link/i.test(S.errorMsg) ? S.errorMsg : 'Nincs kapcsolat – a legutóbb letöltött lista látszik'), 'var(--error)');
-    else if (!S.fresh) setSync('Frissítés…', 'var(--dash)');
-    else if (S.cart.length > 0) setSync('Az iPad a „Bevásárlás kész” után frissül', 'var(--pending)');
-    else setSync('Szinkronban a konyhai iPaddel', 'var(--accent)');
+    if (S.error) setSync(S.fresh ? 'Nincs kapcsolat – a pipák megmaradnak' : (/hozzáférés|link/i.test(S.errorMsg) ? S.errorMsg : 'Nincs kapcsolat – a legutóbb letöltött lista látszik'), 'var(--red-fill)');
+    else if (!S.fresh) setSync('Frissítés…', 'var(--ink3)');
+    else if (S.cart.length > 0) setSync('Az iPad a „Bevásárlás kész” után frissül', 'var(--orange-dot)');
+    else setSync('Szinkronban a konyhai iPaddel', 'var(--tint)');
   }
 
   function updateFinish() {
     var pending = S.cart.length;
     var btn = $('finish');
     btn.disabled = pending === 0 || S.saving;
+    btn.hidden = pending === 0 && !S.saving;   // csak akkor kell, ha már van mit elküldeni
     if (S.saving) btn.innerHTML = 'Szinkronizálás…';
     else if (pending > 0) btn.innerHTML = '<span>Bevásárlás kész</span><span class="count">' + pending + '</span>';
     else btn.innerHTML = 'Bevásárlás kész';
@@ -777,8 +912,7 @@
     var idx = productIndex();
     var recipes = (S.data.recipes || []).map(function (rec) { return { r: rec, info: recipeInfo(rec, idx) }; });
     if (!recipes.length) {
-      $('list').innerHTML = '<div class="card empty"><p class="big">Még nincs recept</p>' +
-        '<p class="small">A konyhai iPaden a Receptek fülön vehetsz fel újat.</p></div>';
+      $('list').innerHTML = blank(BIG_BOOK, 'Még nincs recept', 'A konyhai iPaden a Receptek fülön vehetsz fel újat.');
       return;
     }
     var byName = function (a, b) { return a.r.name.localeCompare(b.r.name, 'hu', { numeric: true }); };
@@ -801,7 +935,7 @@
         sub = 'Nincs kamra-hozzávalója';
       }
       return '<button type="button" class="rrow" data-recipe="' + esc(x.r.id) + '">' +
-        '<span><span class="rname">' + esc(x.r.name) + '</span>' + (sub ? '<span class="rinfo">' + esc(sub) + '</span>' : '') + '</span>' +
+        '<span class="rtext"><span class="rname">' + esc(x.r.name) + '</span>' + (sub ? '<span class="rinfo">' + esc(sub) + '</span>' : '') + '</span>' +
         chip + '<span class="chev" aria-hidden="true">' + CHEVRON + '</span></button>';
     }
     function section(title, list) {
@@ -830,7 +964,7 @@
     var rows = info.rows.map(function (x) {
       var qty = qtyText(x.ing);
       var sub = [qty, x.ing.note || ''].filter(function (s) { return s; }).join(' · ');
-      var label = '<span><span class="iname">' + esc(x.ing.name) + '</span>' + (sub ? '<span class="iqty">' + esc(sub) + '</span>' : '') + '</span>';
+      var label = '<span class="itext"><span class="iname">' + esc(x.ing.name) + '</span>' + (sub ? '<span class="iqty">' + esc(sub) + '</span>' : '') + '</span>';
       if (x.state === 'missing' || x.state === 'cart') {
         var on = x.state === 'cart';
         return '<button type="button" class="irow' + (on ? ' is-cart' : '') + '" data-id="' + esc(x.product.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
@@ -849,12 +983,11 @@
       : '';
 
     $('list').innerHTML = '<div class="detail">' +
-      '<button type="button" class="back" data-back="1">' + BACK + '<span>Receptek</span></button>' +
-      '<h2 class="rtitle">' + esc(r.name) + '</h2>' + notice +
+      '<h1 class="rtitle">' + esc(r.name) + '</h1>' + notice +
       (anyOnList ? '<p class="hint">A listán lévő hozzávalót koppintással teheted a kosárba, ahogy a Lista fülön is.</p>' : '') +
       (info.rows.length
         ? '<section><div class="sec-head"><h2>Hozzávalók</h2></div><div class="card">' + rows + '</div></section>'
-        : '<div class="card empty"><p class="small">Ehhez a recepthez még nincs hozzávaló.</p></div>') +
+        : '<p class="hint">Ehhez a recepthez még nincs hozzávaló.</p>') +
       steps + '</div>';
   }
 
@@ -863,12 +996,51 @@
     S.recipe = id;
     render();
     window.scrollTo(0, 0);
+    slidePage(48);
   }
 
   function closeRecipe() {
+    if (!S.recipe) return;
     S.recipe = null;
     render();
     window.scrollTo(0, S.recipesScroll || 0);
+    slidePage(-48);
+  }
+
+  /* ---------------- Mozgás ---------------- */
+
+  function canAnimate(el) {
+    return !!(el && el.animate) && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  // Recept megnyitásakor jobbról, visszalépéskor balról érkezik az oldal.
+  function slidePage(from) {
+    var w = $('wrap');
+    if (!canAnimate(w)) return;
+    w.animate([{ transform: 'translateX(' + from + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
+  }
+
+  function rowTops() {
+    var tops = {};
+    Array.prototype.forEach.call(document.querySelectorAll('.row[data-id]'), function (el) { tops[el.getAttribute('data-id')] = el.getBoundingClientRect().top; });
+    return tops;
+  }
+
+  // Pipáláskor a sorok a régi helyükről az újra csúsznak, a pipa beugrik.
+  function moveRows(before, id) {
+    Array.prototype.forEach.call(document.querySelectorAll('.row[data-id]'), function (el) {
+      var rid = el.getAttribute('data-id');
+      if (!canAnimate(el) || before[rid] === undefined) return;
+      var d = before[rid] - el.getBoundingClientRect().top;
+      if (rid === id) {
+        var mark = el.querySelector('.tick');
+        if (mark) mark.animate([{ transform: 'scale(0.5)' }, { transform: 'scale(1)' }], { duration: 320, easing: 'cubic-bezier(0.32, 1.28, 0.6, 1)' });
+      }
+      if (!d) return;
+      if (rid === id) { el.style.zIndex = 2; el.style.background = 'var(--card)'; }
+      el.animate([{ transform: 'translateY(' + d + 'px)' }, { transform: 'none' }], { duration: 360, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' })
+        .onfinish = function () { el.style.zIndex = ''; el.style.background = ''; };
+    });
   }
 
   function setTab(tab) {
@@ -971,32 +1143,22 @@
   }
 
   function renderEdit() {
-    setSync('Szerkesztés · keresés a kamrában', null);
     var q = cleanName(S.query);
-    $('searchBox').className = 'search' + (S.query ? ' has-q' : '');
     $('searchClear').hidden = !S.query;
     if ($('search').value !== S.query) $('search').value = S.query;
 
-    if (S.newOpen) { renderNewForm(); return; }
-
     if (!q) {
       var onList = S.data.products.filter(function (p) { return !p.have; }).length;
-      $('list').innerHTML = '<div class="card info">' +
-        '<p class="big">Mit tennél a listára?</p>' +
-        '<p class="small">Kezdd el beírni a termék nevét – ékezet nélkül is megtalálja. A találatok közül egy koppintással a bevásárlólistára teheted.</p>' +
-        '<p class="count-line">' + (onList ? 'A listán most <strong>' + onList + ' tétel</strong> van.' : 'A bevásárlólista most üres.') + '</p>' +
-        '</div>';
+      $('list').innerHTML = blank(BIG_SEARCH, 'Mit tennél a listára?', 'Kezdd el beírni a termék nevét, ékezet nélkül is megtalálja.',
+        '<p class="count-line">' + (onList ? 'A listán most <strong>' + onList + ' tétel</strong> van.' : 'A bevásárlólista most üres.') + '</p>');
       return;
     }
 
     var res = searchResults(q);
     var title = capitalize(q);
     if (!res.list.length) {
-      $('list').innerHTML = '<div class="card info">' +
-        '<p class="big">Nincs „' + esc(q) + '” a kamrában</p>' +
-        '<p class="small">Felveheted új termékként. A kategóriát a következő lépésben választod ki.</p>' +
-        '<button type="button" class="btn-primary" data-new="1">' + PLUS_C + '<span>Új termék: ' + esc(title) + '</span></button>' +
-        '</div>';
+      $('list').innerHTML = blank(BIG_SEARCH, 'Nincs „' + q + '” a kamrában', 'Vedd fel új termékként. A kategóriát a következő lépésben választod ki.',
+        '<button type="button" class="big-btn" data-new="1">' + PLUS_C + '<span>Új termék: ' + esc(title) + '</span></button>');
       return;
     }
 
@@ -1006,13 +1168,13 @@
       var nameHtml = '<span class="sname"><span class="name">' + highlighted(r) + '</span><span class="scat">' + esc(names[p.catId] || 'Egyéb') + '</span></span>';
       if (S.confirmDel === p.id) {
         return '<div class="erow srow is-confirm">' +
-          '<button type="button" class="del-btn" data-ask="' + esc(p.id) + '" aria-label="Mégse"><span class="del-ring">' + MINUS + '</span></button>' +
+          '<button type="button" class="del-btn" data-ask="' + esc(p.id) + '" aria-label="Mégse"><span class="del-dot">' + MINUS + '</span></button>' +
           nameHtml +
           '<span class="confirm-actions"><button type="button" class="cancel-link" data-ask="' + esc(p.id) + '">Mégse</button>' +
           '<button type="button" class="confirm-del" data-del="' + esc(p.id) + '">Törlés</button></span></div>';
       }
       return '<div class="erow srow">' +
-        '<button type="button" class="del-btn" data-ask="' + esc(p.id) + '" aria-label="Törlés: ' + esc(p.name) + '"><span class="del-ring">' + MINUS_RED + '</span></button>' +
+        '<button type="button" class="del-btn" data-ask="' + esc(p.id) + '" aria-label="Törlés: ' + esc(p.name) + '"><span class="del-dot">' + MINUS + '</span></button>' +
         nameHtml + listButton(p) + '</div>';
     }).join('');
     var offer = res.exact ? '' :
@@ -1022,24 +1184,59 @@
       '<div class="card">' + rows + offer + '</div></section>';
   }
 
+  /* ---------------- Új termék: felcsúszó lap ---------------- */
+
+  var sheetClosing = null;   // a záró mozgás, amíg tart
+  var sheetDrag = 0;         // mennyivel húzták lejjebb ujjal
+
+  function renderSheet() {
+    var sheet = $('sheet');
+    var open = S.mode === 'edit' && S.newOpen;
+    document.body.classList.toggle('sheet-open', open);
+    if (!open) { hideSheet(); return; }
+    if (sheetClosing) { sheetClosing.onfinish = null; sheetClosing.cancel(); sheetClosing = null; }
+    sheet.hidden = false;
+    renderNewForm();
+  }
+
+  function hideSheet() {
+    var sheet = $('sheet');
+    var panel = $('panel');
+    if (sheet.hidden || sheetClosing) return;
+    function done() {
+      sheet.hidden = true;
+      panel.innerHTML = '';
+      panel.style.transform = '';
+      sheetDrag = 0;
+      if (sheetClosing) { sheetClosing.onfinish = null; sheetClosing.cancel(); sheetClosing = null; }
+    }
+    if (!canAnimate(panel)) { done(); return; }
+    sheetClosing = panel.animate(
+      [{ transform: 'translateY(' + sheetDrag + 'px)' }, { transform: 'translateY(100%)', boxShadow: '0 0 0 200vmax rgba(0, 0, 0, 0)' }],
+      { duration: 280, easing: 'cubic-bezier(0.32, 0.72, 0, 1)', fill: 'forwards' });
+    sheetClosing.onfinish = done;
+  }
+
   function renderNewForm() {
     var sugg = suggestCategory(S.newName);
     var cats = S.data.categories.map(function (c) {
       var on = S.newCat === c.id;
       return '<label class="cat-opt' + (on ? ' is-on' : '') + '" data-cat="' + esc(c.id) + '">' +
         '<input type="radio" name="newCat" value="' + esc(c.id) + '"' + (on ? ' checked' : '') + '>' +
-        '<span>' + esc(c.name) + '</span>' +
-        '<span class="sugg"' + (sugg === c.id ? '' : ' hidden') + '>javasolt</span></label>';
+        '<span class="cat-name">' + esc(c.name) + '</span>' +
+        '<span class="sugg"' + (sugg === c.id ? '' : ' hidden') + '>javasolt</span>' +
+        '<span class="cat-check" aria-hidden="true">' + CHECK_C + '</span></label>';
     }).join('');
-    $('list').innerHTML = '<div class="card new-form">' +
-      '<p class="form-title">Új termék</p>' +
-      '<div class="field"><label class="field-label" for="newName">Termék neve</label>' +
-      '<input id="newName" type="text" maxlength="60" autocomplete="off" autocapitalize="sentences" value="' + esc(S.newName) + '"></div>' +
-      '<fieldset class="cat-pick"><legend class="field-label">Kategória</legend><div class="cat-list">' + cats + '</div></fieldset>' +
-      '<label class="check-line"><input id="addToList" type="checkbox"' + (S.addToList ? ' checked' : '') + '><span>Rögtön a bevásárlólistára</span></label>' +
-      (S.addError ? '<p class="form-error">' + esc(S.addError) + '</p>' : '') +
-      '<div class="form-actions"><button type="button" class="btn-secondary" data-cancel-add="1"' + (S.adding ? ' disabled' : '') + '>Mégse</button>' +
-      '<button type="button" class="btn-primary" data-confirm-add="1"' + (S.adding ? ' disabled' : '') + '>' + (S.adding ? 'Mentés…' : 'Hozzáadás') + '</button></div>' +
+    $('panel').innerHTML = '<div class="new-form">' +
+      '<div class="sheet-head"><span class="grabber" aria-hidden="true"></span>' +
+      '<button type="button" class="bar-btn is-round glass" data-cancel-add="1" aria-label="Mégse"' + (S.adding ? ' disabled' : '') + '>' + CLOSE + '</button>' +
+      '<p id="formTitle" class="form-title">Új termék</p>' +
+      '<button type="button" class="bar-btn glass is-tinted" data-confirm-add="1"' + (S.adding ? ' disabled' : '') + '>' + (S.adding ? 'Mentés…' : 'Hozzáadás') + '</button></div>' +
+      '<div class="card"><div class="field"><label for="newName">Név</label>' +
+      '<input id="newName" type="text" maxlength="60" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" value="' + esc(S.newName) + '"></div></div>' +
+      (S.addError ? '<p class="form-error" role="alert">' + esc(S.addError) + '</p>' : '') +
+      '<fieldset class="cat-pick"><legend>Kategória</legend><div class="card">' + cats + '</div></fieldset>' +
+      '<div class="card"><label class="switch-row"><span>Rögtön a bevásárlólistára</span><input id="addToList" type="checkbox" switch' + (S.addToList ? ' checked' : '') + '></label></div>' +
       '</div>';
   }
 
@@ -1113,7 +1310,7 @@
   function note(title, body, isError) {
     $('noteTitle').textContent = title;
     $('noteBody').textContent = body;
-    $('note').className = 'note' + (isError ? ' is-error' : '');
+    $('note').className = 'note glass' + (isError ? ' is-error' : '');
     $('iconOk').style.display = isError ? 'none' : 'block';
     $('iconErr').style.display = isError ? 'block' : 'none';
     $('note').hidden = false;
@@ -1125,10 +1322,12 @@
 
   function toggle(id) {
     if (S.saving) return;
+    var before = rowTops();
     if (inCart(id)) S.cart = S.cart.filter(function (x) { return x !== id; });
     else S.cart.push(id);
     saveCart();
     render();
+    moveRows(before, id);
   }
 
   function finish() {
@@ -1245,7 +1444,6 @@
     hideToast();
     try { $('search').blur(); } catch (e) {}
     render();
-    window.scrollTo(0, 0);
   }
 
   function cancelAdd() {
@@ -1348,7 +1546,7 @@
     if (S.mode === 'list') {
       if ((el = closest(t, '[data-list]'))) { toggleOnList(el.getAttribute('data-list')); return; }
       if ((el = closest(t, '[data-recipe]'))) { openRecipe(el.getAttribute('data-recipe')); return; }
-      if (closest(t, '[data-back]')) { closeRecipe(); return; }
+      if (closest(t, '[data-retry]')) { S.error = false; render(); load(); return; }
       el = closest(t, '[data-id]');
       if (el) toggle(el.getAttribute('data-id'));
       return;
@@ -1370,16 +1568,21 @@
       return;
     }
     if (closest(t, '[data-new]')) { openNew(); return; }
-    if (closest(t, '[data-cancel-add]')) { cancelAdd(); return; }
-    if (closest(t, '[data-confirm-add]')) { confirmAdd(); return; }
   });
-  $('list').addEventListener('input', function (e) {
+  $('backBtn').addEventListener('click', closeRecipe);
+  $('sheet').addEventListener('click', function (e) {
+    if (S.adding || !S.newOpen) return;
+    if (e.target === $('sheet') || closest(e.target, '[data-cancel-add]')) { cancelAdd(); return; }
+    if (closest(e.target, '[data-confirm-add]')) confirmAdd();
+  });
+  $('sheet').addEventListener('input', function (e) {
     if (e.target.id !== 'newName') return;
+    if (!e.isComposing) capitalizeField(e.target);
     S.newName = e.target.value;
     if (!S.newCatPicked) S.newCat = suggestCategory(S.newName);
     syncCategoryPicker();
   });
-  $('list').addEventListener('change', function (e) {
+  $('sheet').addEventListener('change', function (e) {
     if (e.target.id === 'addToList') S.addToList = e.target.checked;
     if (e.target.name === 'newCat') {
       S.newCat = e.target.value;
@@ -1387,10 +1590,27 @@
       syncCategoryPicker();
     }
   });
-  $('list').addEventListener('keydown', function (e) {
+  $('sheet').addEventListener('keydown', function (e) {
     if (e.target.id === 'newName' && (e.key === 'Enter' || e.keyCode === 13)) { e.preventDefault(); confirmAdd(); }
+    if (e.key === 'Escape' && !S.adding) cancelAdd();
   });
-  $('search').addEventListener('input', function (e) { setQuery(e.target.value); });
+
+  // Nagy kezdőbetű akkor is, ha a billentyűzet épp kisbetűn áll (pl. a mező kiürítése után).
+  function capitalizeField(input) {
+    var v = input.value;
+    var i = v.search(/\S/);
+    if (i < 0) return;
+    var up = v.charAt(i).toUpperCase();
+    if (up === v.charAt(i) || up.length !== 1) return;
+    var pos = input.selectionStart;
+    input.value = v.slice(0, i) + up + v.slice(i + 1);
+    try { input.setSelectionRange(pos, pos); } catch (e) {}
+  }
+
+  $('search').addEventListener('input', function (e) {
+    if (!e.isComposing) capitalizeField(e.target);
+    setQuery(e.target.value);
+  });
   $('search').addEventListener('keydown', function (e) {
     if (e.key !== 'Enter' && e.keyCode !== 13) return;
     e.preventDefault();
@@ -1430,8 +1650,50 @@
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden) load();
   });
+  window.addEventListener('scroll', updateChrome, { passive: true });
 
-  if (S.data) render();
+  /* Ujjmozdulatok: vissza a bal szélről húzva, a lap lehúzása, a billentyűzet elrejtése görgetéskor. */
+  var touch = null;
+  document.addEventListener('touchstart', function (e) {
+    var p = e.touches[0];
+    touch = e.touches.length > 1 ? null : {
+      x: p.clientX, y: p.clientY,
+      edge: p.clientX < 28 && !!S.recipe && S.tab === 'recipes' && S.mode !== 'edit',
+      sheet: S.newOpen && !S.adding && !closest(e.target, 'button') && !!closest(e.target, '.sheet-head'),
+      bar: !!closest(e.target, '#topbar')
+    };
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (!touch) return;
+    var dy = e.touches[0].clientY - touch.y;
+    if (touch.sheet) {
+      sheetDrag = Math.max(0, dy);
+      $('panel').style.transform = 'translateY(' + sheetDrag + 'px)';
+    } else if (S.mode === 'edit' && !S.newOpen && !touch.bar && Math.abs(dy) > 14 && document.activeElement === $('search')) {
+      $('search').blur();
+    }
+  }, { passive: true });
+  function touchDone(e) {
+    if (!touch) return;
+    var t = touch;
+    var p = e.changedTouches[0];
+    touch = null;
+    if (t.sheet) {
+      if (e.type === 'touchend' && sheetDrag > 90) { cancelAdd(); return; }
+      var from = sheetDrag;
+      sheetDrag = 0;
+      $('panel').style.transform = '';
+      if (from && canAnimate($('panel'))) $('panel').animate([{ transform: 'translateY(' + from + 'px)' }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
+    } else if (t.edge && e.type === 'touchend' && p.clientX - t.x > 70 && Math.abs(p.clientY - t.y) < 60) {
+      closeRecipe();
+    }
+  }
+  document.addEventListener('touchend', touchDone, { passive: true });
+  document.addEventListener('touchcancel', touchDone, { passive: true });
+
+  if (!('switch' in document.createElement('input'))) document.documentElement.classList.add('no-switch');
+
+  render();
   load();
   setInterval(function () { if (!document.hidden) load(); }, REFRESH_MS);
 })();
