@@ -28,10 +28,14 @@
     --fill: rgba(120, 120, 128, 0.16);
     --press: rgba(60, 60, 67, 0.1);
     --ring: #C4C4C9;
-    --tint: #157354;
-    --tint-fill: #157354;
-    --tint-soft: rgba(21, 115, 84, 0.13);
-    --tint-glass: rgba(21, 115, 84, 0.93);
+    /* rendszerkék a gomboknak, rendszerzöld a kapcsolónak és a „megvan” jelzéseknek */
+    --tint: #007AFF;
+    --tint-fill: #007AFF;
+    --tint-soft: rgba(0, 122, 255, 0.12);
+    --tint-glass: rgba(0, 122, 255, 0.94);
+    --green: #34C759;
+    --green-text: #1F7A34;
+    --green-soft: rgba(52, 199, 89, 0.17);
     --on-tint: #FFFFFF;
     --orange: #A84A00;
     --orange-soft: rgba(255, 149, 0, 0.16);
@@ -68,10 +72,13 @@
       --fill: rgba(120, 120, 128, 0.32);
       --press: rgba(255, 255, 255, 0.09);
       --ring: #5A5A5F;
-      --tint: #4CD3A0;
-      --tint-fill: #1A7F5B;
-      --tint-soft: rgba(76, 211, 160, 0.18);
-      --tint-glass: rgba(26, 127, 91, 0.92);
+      --tint: #409CFF;
+      --tint-fill: #0A84FF;
+      --tint-soft: rgba(10, 132, 255, 0.2);
+      --tint-glass: rgba(10, 132, 255, 0.92);
+      --green: #30D158;
+      --green-text: #30D158;
+      --green-soft: rgba(48, 209, 88, 0.18);
       --orange: #FFB340;
       --orange-soft: rgba(255, 159, 10, 0.2);
       --orange-dot: #FF9F0A;
@@ -95,7 +102,10 @@
     :root { --glass: var(--card); --glass-strong: var(--card); --tint-glass: var(--tint-fill); }
   }
   @media (prefers-contrast: more) {
-    :root { --glass: var(--card); --glass-strong: var(--card); --tint-glass: var(--tint-fill); --ink2: var(--ink); --placeholder: var(--ink); }
+    :root { --glass: var(--card); --glass-strong: var(--card); --tint: #0040DD; --tint-fill: #0040DD; --tint-glass: var(--tint-fill); --ink2: var(--ink); --placeholder: var(--ink); }
+  }
+  @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+    :root { --tint: #409CFF; --tint-fill: #0A6CDB; }
   }
 
   * { box-sizing: border-box; }
@@ -175,7 +185,7 @@
   h1, .rtitle { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.01em; overflow-wrap: anywhere; }
   .head { padding: 0 4px; }
   .sync { margin-top: 2px; display: flex; align-items: center; font-size: 15px; line-height: 20px; color: var(--ink2); }
-  .dot { flex: none; width: 8px; height: 8px; margin-right: 7px; border-radius: 4px; background: var(--tint); }
+  .dot { flex: none; width: 8px; height: 8px; margin-right: 7px; border-radius: 4px; background: var(--green); }
   .sub { margin-top: 10px; font-size: 15px; line-height: 20px; color: var(--ink2); }
   #progress { margin-top: 16px; }
   .progress-text { font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -284,7 +294,7 @@
   .rinfo { margin-top: 1px; font-size: 15px; line-height: 20px; color: var(--ink2); }
   .chip { flex: none; height: 26px; padding: 0 10px; border-radius: 13px; display: flex; align-items: center; font-size: 13px; line-height: 18px; font-weight: 600; white-space: nowrap; }
   .chip svg { width: 12px; height: 12px; margin-right: 4px; }
-  .chip.ok { background: var(--tint-soft); color: var(--tint); }
+  .chip.ok { background: var(--green-soft); color: var(--green-text); }
   .chip.miss { background: var(--orange-soft); color: var(--orange); }
   .chev { flex: none; margin-left: 8px; margin-right: -4px; color: var(--ink3); opacity: 0.7; }
   .chev svg { width: 15px; height: 15px; }
@@ -296,7 +306,7 @@
   .detail > .hint { margin-top: 12px; }
   .rnotice { padding: 13px 16px; border-radius: 22px; font-size: 15px; line-height: 20px; }
   .rnotice strong { font-weight: 600; }
-  .rnotice.ok { background: var(--tint-soft); color: var(--tint); font-weight: 600; }
+  .rnotice.ok { background: var(--green-soft); color: var(--green-text); font-weight: 600; }
   .rnotice.miss { background: var(--orange-soft); color: var(--orange); }
   .hint { padding: 0 16px; font-size: 13px; line-height: 18px; color: var(--ink2); }
   .irow { min-height: 56px; padding-top: 9px; padding-bottom: 9px; }
@@ -353,7 +363,7 @@
     -webkit-animation: drop 420ms var(--spring); animation: drop 420ms var(--spring);
   }
   .note > div { flex: 1; min-width: 0; padding-top: 2px; }
-  .note-icon, .toast-icon { flex: none; border-radius: 50%; background: var(--tint-fill); display: grid; align-items: center; justify-items: center; }
+  .note-icon, .toast-icon { flex: none; border-radius: 50%; background: var(--green); display: grid; align-items: center; justify-items: center; }
   .note-icon { width: 28px; height: 28px; margin-right: 12px; }
   .note.is-error .note-icon { background: var(--red-fill); }
   .note-icon svg { width: 16px; height: 16px; }
@@ -404,11 +414,11 @@
   .cat-opt.is-on .cat-check { visibility: visible; }
   .switch-row { min-height: 52px; cursor: pointer; }
   .switch-row span { flex: 1; min-width: 0; margin-right: 12px; }
-  .switch-row input { flex: none; margin: 0; accent-color: var(--tint-fill); }
+  .switch-row input { flex: none; margin: 0; }
   /* Ahol a böngésző nem ismeri a rendszerkapcsolót, ott rajzolt kapcsoló van. */
   .no-switch .switch-row input { position: relative; width: 63px; height: 28px; border-radius: 14px; background: var(--fill); -webkit-appearance: none; appearance: none; cursor: pointer; -webkit-transition: background 220ms ease; transition: background 220ms ease; }
   .no-switch .switch-row input::after { content: ''; position: absolute; top: 2px; left: 2px; width: 38px; height: 24px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); -webkit-transition: -webkit-transform 300ms var(--spring); transition: transform 300ms var(--spring); }
-  .no-switch .switch-row input:checked { background: var(--tint-fill); }
+  .no-switch .switch-row input:checked { background: var(--green); }
   .no-switch .switch-row input:checked::after { -webkit-transform: translateX(21px); transform: translateX(21px); }
   .form-error { padding: 0 16px; font-size: 15px; line-height: 20px; color: var(--red); }
   .new-form > .form-error { margin-top: 12px; }
@@ -845,7 +855,7 @@
     if (S.error) setSync(S.fresh ? 'Nincs kapcsolat – a pipák megmaradnak' : (/hozzáférés|link/i.test(S.errorMsg) ? S.errorMsg : 'Nincs kapcsolat – a legutóbb letöltött lista látszik'), 'var(--red-fill)');
     else if (!S.fresh) setSync('Frissítés…', 'var(--ink3)');
     else if (S.cart.length > 0) setSync('Az iPad a „Bevásárlás kész” után frissül', 'var(--orange-dot)');
-    else setSync('Szinkronban a konyhai iPaddel', 'var(--tint)');
+    else setSync('Szinkronban a konyhai iPaddel', 'var(--green)');
   }
 
   function updateFinish() {
