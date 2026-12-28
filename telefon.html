@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<link rel="apple-touch-icon" href="ikon-telefon.png">
+<link rel="apple-touch-icon" href="ikon-bevasarlas.png">
 <title>Bevásárlás</title>
 <style>
   /* iOS-rendszerszínek: világos alapértelmezés, sötét a telefon beállítása szerint. */
@@ -500,6 +500,8 @@
 
 <script>
 (function () {
+  // Az oldal eredeti forrása, még mielőtt bármi módosulna: ezzel vetjük össze a közzétett változatot.
+  var SOURCE = pageSource(document);
   'use strict';
 
   /* ---------------- Kapcsolat a táblázattal ----------------
@@ -595,6 +597,9 @@
   var CART_KEY = 'bevasarlas_kosar';
   var DATA_KEY = 'bevasarlas_adatok';   // a legutóbb letöltött lista: indításkor azonnal ez látszik, amíg a friss megjön
   var REFRESH_MS = 60000;
+  var UPDATE_KEY = 'bevasarlas_frissites';      // melyik új változatra töltött már újra (hogy ne ismételje)
+  var RESUME_KEY = 'bevasarlas_folytatas';      // hol tartottál, amikor az app frissült
+  var UPDATE_CHECK_MS = 10 * 60000;             // nyitott appban ennyi időnként nézi meg, van-e új változat
 
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17.5 19 7"></polyline></svg>';
   var MINUS = '<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"></path></svg>';
@@ -626,6 +631,7 @@
     recipesScroll: 0,     // a receptlista görgetése, hogy visszalépéskor ott folytatódjon
     confirmDel: null,     // törlésre kijelölt termék ID
     listBusy: {},         // termékek, amelyeknek a listára tétele épp mentődik
+    lastWrite: 0,         // az utolsó módosító hívás ideje (önfrissítés közben ne vágjuk el)
     writes: 0,            // módosító hívások száma: a közben elindult frissítés régi adatot hozhat
     query: '',            // szerkesztő mód: a keresőbe írt szöveg
     newOpen: false,       // szerkesztő mód: nyitva van-e az új termék űrlapja
@@ -693,6 +699,7 @@
   /** Módosító hívás: ugyanaz, mint a server(), de jelzi, hogy a közben futó frissítés eredménye már régi. */
   function write() {
     S.writes++;
+    S.lastWrite = Date.now();
     return server();
   }
 
@@ -1665,6 +1672,7 @@
   /* Ujjmozdulatok: vissza a bal szélről húzva, a lap lehúzása, a billentyűzet elrejtése görgetéskor. */
   var touch = null;
   document.addEventListener('touchstart', function (e) {
+    update.touchedAt = Date.now();
     var p = e.touches[0];
     touch = e.touches.length > 1 ? null : {
       x: p.clientX, y: p.clientY,
@@ -1703,9 +1711,84 @@
 
   if (!('switch' in document.createElement('input'))) document.documentElement.classList.add('no-switch');
 
+  /* ---------------- Önfrissítés: ha új változat került a GitHubra, az app magától átvált rá ---------------- */
+
+  var update = { ready: '', checkedAt: 0, touchedAt: 0, timer: null };
+
+  function pageSource(doc) {
+    return doc.head.innerHTML.trim() + '\n' + doc.body.innerHTML.trim();
+  }
+
+  function signature(text) {
+    var h = 5381;
+    for (var i = 0; i < text.length; i++) h = ((h * 33) ^ text.charCodeAt(i)) >>> 0;
+    return text.length + '-' + h.toString(36);
+  }
+
+  function checkUpdate(minGap) {
+    if (inAppsScript() || !window.fetch || !window.DOMParser || document.hidden || update.ready) return;
+    if (Date.now() - update.checkedAt < minGap) return;
+    update.checkedAt = Date.now();
+    window.fetch(window.location.href.split('#')[0], { cache: 'no-cache', credentials: 'same-origin' }).then(function (res) {
+      return res.ok ? res.text() : '';
+    }).then(function (html) {
+      // Csak a teljes, valóban ehhez az apphoz tartozó oldalt fogadjuk el.
+      if (html.indexOf('bevasarlas_kosar') === -1 || !/<\/html>\s*$/.test(html)) return;
+      var published = pageSource(new DOMParser().parseFromString(html, 'text/html'));
+      if (published === SOURCE) return;
+      var sig = signature(published);
+      try { if (localStorage.getItem(UPDATE_KEY) === sig) return; } catch (e) { return; }
+      update.ready = sig;
+      applyUpdate();
+    }).catch(function () {});
+  }
+
+  // Csak akkor tölt újra, amikor nem zavar: nincs szerkesztés, mentés, és épp nem nyúlsz a képernyőhöz.
+  function applyUpdate() {
+    clearTimeout(update.timer);
+    if (!update.ready) return;
+    var now = Date.now();
+    if (document.hidden || S.mode === 'edit' || S.saving || now - S.lastWrite < 20000 || now - update.touchedAt < 8000) {
+      update.timer = setTimeout(applyUpdate, 3000);
+      return;
+    }
+    try {
+      localStorage.setItem(UPDATE_KEY, update.ready);
+      sessionStorage.setItem(RESUME_KEY, JSON.stringify({ at: now, tab: S.tab, recipe: S.recipe, y: window.pageYOffset || 0 }));
+    } catch (e) { return; }
+    window.location.reload();
+  }
+
+  /** Frissülés után ugyanott folytatja, ahol tartottál. */
+  function resumeAfterUpdate() {
+    var r = null;
+    try {
+      r = JSON.parse(sessionStorage.getItem(RESUME_KEY) || 'null');
+      sessionStorage.removeItem(RESUME_KEY);
+    } catch (e) {}
+    if (!r || Date.now() - r.at > 60000) return;
+    if (r.tab === 'recipes') {
+      S.tab = 'recipes';
+      if (S.data && r.recipe && findRecipe(r.recipe)) S.recipe = r.recipe;
+    }
+    render();
+    window.scrollTo(0, r.y || 0);
+    note('Az app frissült', 'Már a legújabb változatot használod.', false);
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) checkUpdate(60000);
+  });
+
   render();
+  resumeAfterUpdate();
   load();
-  setInterval(function () { if (!document.hidden) load(); }, REFRESH_MS);
+  setTimeout(function () { checkUpdate(0); }, 2500);
+  setInterval(function () {
+    if (document.hidden) return;
+    load();
+    checkUpdate(UPDATE_CHECK_MS);
+  }, REFRESH_MS);
 })();
 </script>
 </body>
