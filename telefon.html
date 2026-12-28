@@ -238,6 +238,20 @@
   .search-clear svg { width: 10px; height: 10px; }
   .is-editing .topbar .bar-btn { height: 48px; border-radius: 24px; }
 
+  /* Egyszeri ajánlat: szám az app ikonján */
+  .tip { position: relative; margin-bottom: 28px; padding: 14px 48px 14px 16px; border-radius: 26px; background: var(--card); display: flex; align-items: flex-start; }
+  .tip-icon { position: relative; flex: none; width: 40px; height: 40px; margin-right: 14px; border-radius: 10px; background: var(--tint-fill); display: grid; align-items: center; justify-items: center; }
+  .tip-icon svg { width: 24px; height: 24px; }
+  .tip-badge { position: absolute; top: -7px; right: -7px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--red-fill); color: #FFFFFF; font-size: 12px; line-height: 20px; font-weight: 600; text-align: center; }
+  .tip-text { flex: 1; min-width: 0; }
+  .tip-title { font-weight: 600; }
+  .tip-body { margin-top: 2px; font-size: 15px; line-height: 20px; color: var(--ink2); }
+  .tip-btn { position: relative; height: 34px; margin: 10px 0 2px; padding: 0 16px; border: 0; border-radius: 17px; background: var(--tint-fill); color: var(--on-tint); font-size: 15px; line-height: 20px; font-weight: 600; }
+  .tip-btn::after { content: ''; position: absolute; top: -6px; right: -4px; bottom: -6px; left: -4px; }
+  .tip-close { position: absolute; top: 2px; right: 4px; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: var(--ink3); display: grid; align-items: center; justify-items: center; }
+  .tip-close svg { width: 16px; height: 16px; }
+  .foot-link { display: block; width: 100%; min-height: 44px; margin-top: 20px; padding: 0 16px; border: 0; background: transparent; color: var(--tint); font-size: 15px; line-height: 20px; text-align: center; }
+
   /* Üres állapotok */
   .blank { padding: 44px 24px 24px; text-align: center; }
   .blank-icon { width: 56px; height: 56px; margin: 0 auto 14px; color: var(--ink3); }
@@ -598,6 +612,7 @@
   var DATA_KEY = 'bevasarlas_adatok';   // a legutóbb letöltött lista: indításkor azonnal ez látszik, amíg a friss megjön
   var REFRESH_MS = 60000;
   var UPDATE_KEY = 'bevasarlas_frissites';      // melyik új változatra töltött már újra (hogy ne ismételje)
+  var BADGE_KEY = 'bevasarlas_jelveny';         // bezárta-e már az ikonra tehető számról szóló ajánlatot
   var RESUME_KEY = 'bevasarlas_folytatas';      // hol tartottál, amikor az app frissült
   var UPDATE_CHECK_MS = 10 * 60000;             // nyitott appban ennyi időnként nézi meg, van-e új változat
 
@@ -796,6 +811,68 @@
     else renderList();
     renderSheet();
     updateChrome();
+    updateBadge();
+  }
+
+  /* ---------------- Szám az app ikonján: hány tétel vár még a listán ---------------- */
+
+  var badgeShown = null;   // a legutóbb kitett szám
+
+  // Csak a kezdőképernyőről indított appnál lehet szám az ikonon, és az iPhone értesítési engedélyhez köti.
+  function badgeState() {
+    var installed = window.navigator.standalone === true || !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    if (inAppsScript() || !installed || !window.navigator.setAppBadge || !window.Notification || !window.Notification.requestPermission) return 'none';
+    return window.Notification.permission;   // 'default' | 'granted' | 'denied'
+  }
+
+  function remainingCount() {
+    return S.data.products.filter(function (p) { return !p.have && !inCart(p.id); }).length;
+  }
+
+  function updateBadge() {
+    if (!S.data || badgeState() !== 'granted') return;
+    var n = remainingCount();
+    if (n === badgeShown) return;
+    badgeShown = n;
+    try {
+      var r = n ? window.navigator.setAppBadge(n) : window.navigator.clearAppBadge();
+      if (r && r.catch) r.catch(function () { badgeShown = null; });
+    } catch (e) { badgeShown = null; }
+  }
+
+  function badgeTipClosed() {
+    try { return localStorage.getItem(BADGE_KEY) === 'bezarva'; } catch (e) { return true; }
+  }
+
+  function badgeTip() {
+    if (badgeState() !== 'default' || badgeTipClosed()) return '';
+    var n = remainingCount();
+    return '<div class="tip"><span class="tip-icon" aria-hidden="true">' + CHECK + (n ? '<span class="tip-badge">' + n + '</span>' : '') + '</span>' +
+      '<div class="tip-text"><p class="tip-title">Szám az app ikonján</p>' +
+      '<p class="tip-body">Megnyitás nélkül is látod, hány tétel vár a listán. Az iPhone ehhez az értesítések engedélyezését kéri.</p>' +
+      '<button type="button" class="tip-btn" data-badge-on="1">Bekapcsolás</button></div>' +
+      '<button type="button" class="tip-close" data-badge-close="1" aria-label="Ajánlat bezárása">' + CLOSE + '</button></div>';
+  }
+
+  // Ha az ajánlatot bezárták, a lista alján marad egy link, amivel később is bekapcsolható.
+  function badgeLink() {
+    return badgeState() === 'default' && badgeTipClosed()
+      ? '<button type="button" class="foot-link" data-badge-on="1">Szám az app ikonján: bekapcsolás</button>' : '';
+  }
+
+  function askBadge() {
+    var done = false;
+    function answered(result) {
+      if (done) return;
+      done = true;
+      render();
+      if (result === 'granted') note('Bekapcsolva', 'Az app ikonján az látszik, hány tétel vár még a listán.', false);
+      else if (result === 'denied') note('Az iPhone nem engedélyezte', 'Később itt kapcsolhatod be: Beállítások › Értesítések › Bevásárlás.', true);
+    }
+    try {
+      var p = window.Notification.requestPermission(answered);
+      if (p && p.then) p.then(answered, function () {});
+    } catch (e) {}
   }
 
   /** Üres állapot: nagy ikon, cím, magyarázat, szükség esetén gomb. */
@@ -841,9 +918,9 @@
     $('bar').style.width = total === 0 ? '0%' : Math.round(done / total * 100) + '%';
 
     if (!secs.length) {
-      $('list').innerHTML = blank(BIG_CHECK, 'Minden van itthon', 'Ha a konyhai iPaden valamiről lekerül a pipa, itt jelenik meg.');
+      $('list').innerHTML = badgeTip() + blank(BIG_CHECK, 'Minden van itthon', 'Ha a konyhai iPaden valamiről lekerül a pipa, itt jelenik meg.') + badgeLink();
     } else {
-      $('list').innerHTML = '<div class="sections">' + secs.map(function (s) {
+      $('list').innerHTML = badgeTip() + '<div class="sections">' + secs.map(function (s) {
         var secDone = s.items.filter(function (p) { return inCart(p.id); }).length;
         return '<section><div class="sec-head"><h2>' + esc(s.cat.name) + '</h2><span>' + secDone + ' / ' + s.items.length + '</span></div>' +
           '<div class="card">' + s.items.map(function (p) {
@@ -852,7 +929,7 @@
               (on ? '<span class="tick" aria-hidden="true">' + CHECK + '</span>' : '<span class="ring" aria-hidden="true"></span>') +
               '<span class="label">' + esc(p.name) + '</span></button>';
           }).join('') + '</div></section>';
-      }).join('') + '</div>';
+      }).join('') + '</div>' + badgeLink();
     }
 
     updateFinish();
@@ -1563,6 +1640,8 @@
     if (S.mode === 'list') {
       if ((el = closest(t, '[data-list]'))) { toggleOnList(el.getAttribute('data-list')); return; }
       if ((el = closest(t, '[data-recipe]'))) { openRecipe(el.getAttribute('data-recipe')); return; }
+      if (closest(t, '[data-badge-on]')) { askBadge(); return; }
+      if (closest(t, '[data-badge-close]')) { try { localStorage.setItem(BADGE_KEY, 'bezarva'); } catch (e2) {} render(); return; }
       if (closest(t, '[data-retry]')) { S.error = false; render(); load(); return; }
       el = closest(t, '[data-id]');
       if (el) toggle(el.getAttribute('data-id'));
