@@ -287,6 +287,18 @@
   .add-dot { flex: none; width: 24px; height: 24px; margin-right: 16px; border-radius: 12px; background: var(--tint-fill); display: grid; align-items: center; justify-items: center; }
   .add-dot svg { width: 14px; height: 14px; }
 
+  /* Javaslatok: mi lehet lassan kifogyóban */
+  .due { min-height: 64px; padding-left: 16px; padding-right: 6px; }
+  .due + .due::before { left: 16px; }
+  .due .scat { font-size: 13px; line-height: 18px; letter-spacing: -0.01em; }
+  .skip-btn { position: relative; flex: none; width: 40px; height: 44px; margin-left: 2px; padding: 0; border: 0; background: transparent; color: var(--ink3); display: grid; align-items: center; justify-items: center; }
+  .skip-btn svg { width: 15px; height: 15px; }
+  .foot-note { margin-top: 8px; padding: 0 16px; font-size: 13px; line-height: 18px; color: var(--ink2); }
+  .blank.is-low { padding-top: 28px; }
+  /* A lista fölött az üzenet a fülsáv (és a „Bevásárlás kész”) fölé kerül. */
+  body:not(.is-editing) .toast { bottom: calc(max(var(--safe-bottom), 20px) + 72px); }
+  body.has-finish:not(.is-editing) .toast { bottom: calc(max(var(--safe-bottom), 20px) + 134px); }
+
   /* Receptek */
   .rrow { min-height: 60px; padding-top: 11px; padding-bottom: 11px; }
   .rtext { flex: 1; min-width: 0; margin-right: 10px; overflow-wrap: anywhere; }
@@ -511,7 +523,7 @@
    */
   var CONN_STORE = 'konyhai_kapcsolat';
   var API_TIMEOUT_MS = 30000;
-  var API_FUNCS = ['getState', 'setHave', 'addProduct', 'deleteProduct', 'finishShopping'];
+  var API_FUNCS = ['getState', 'getHistory', 'setHave', 'addProduct', 'deleteProduct', 'finishShopping'];
   var CONN = connection();
   var KEY = CONN.key;
 
@@ -597,6 +609,9 @@
   var CART_KEY = 'bevasarlas_kosar';
   var DATA_KEY = 'bevasarlas_adatok';   // a legutóbb letöltött lista: indításkor azonnal ez látszik, amíg a friss megjön
   var REFRESH_MS = 60000;
+  var HISTORY_KEY = 'bevasarlas_elozmenyek';    // mikor mi fogyott el és mikor lett újra itthon (a táblázat Napló lapjáról)
+  var SNOOZE_KEY = 'bevasarlas_meg_van';        // amire azt mondtad: „még van”
+  var HISTORY_MS = 60 * 60000;                  // ennyi időnként kéri le újra az előzményeket
   var UPDATE_KEY = 'bevasarlas_frissites';      // melyik új változatra töltött már újra (hogy ne ismételje)
   var RESUME_KEY = 'bevasarlas_folytatas';      // hol tartottál, amikor az app frissült
   var UPDATE_CHECK_MS = 10 * 60000;             // nyitott appban ennyi időnként nézi meg, van-e új változat
@@ -713,12 +728,14 @@
           if (!S.fresh) setTimeout(load, 2000);
           return;
         }
+        var changed = stockChanged(S.data, d);
         S.data = d;
         S.fresh = true;
         S.error = false;
         pruneCart();
         saveData();
         render();
+        loadHistory(changed);
       })
       .withFailureHandler(function (err) {
         S.error = true;
@@ -841,7 +858,7 @@
     $('bar').style.width = total === 0 ? '0%' : Math.round(done / total * 100) + '%';
 
     if (!secs.length) {
-      $('list').innerHTML = blank(BIG_CHECK, 'Minden van itthon', 'Ha a konyhai iPaden valamiről lekerül a pipa, itt jelenik meg.');
+      $('list').innerHTML = blank(BIG_CHECK, 'Minden van itthon', 'Ha a konyhai iPaden valamiről lekerül a pipa, itt jelenik meg.') + dueSection(5);
     } else {
       $('list').innerHTML = '<div class="sections">' + secs.map(function (s) {
         var secDone = s.items.filter(function (p) { return inCart(p.id); }).length;
@@ -852,7 +869,7 @@
               (on ? '<span class="tick" aria-hidden="true">' + CHECK + '</span>' : '<span class="ring" aria-hidden="true"></span>') +
               '<span class="label">' + esc(p.name) + '</span></button>';
           }).join('') + '</div></section>';
-      }).join('') + '</div>';
+      }).join('') + dueSection(5) + '</div>';
     }
 
     updateFinish();
@@ -870,9 +887,198 @@
     var btn = $('finish');
     btn.disabled = pending === 0 || S.saving;
     btn.hidden = pending === 0 && !S.saving;   // csak akkor kell, ha már van mit elküldeni
+    document.body.classList.toggle('has-finish', !btn.hidden);
     if (S.saving) btn.innerHTML = 'Szinkronizálás…';
     else if (pending > 0) btn.innerHTML = '<span>Bevásárlás kész</span><span class="count">' + pending + '</span>';
     else btn.innerHTML = 'Bevásárlás kész';
+  }
+
+  /* ---------------- Javaslatok: mi lehet lassan kifogyóban ----------------
+   * A táblázat Napló lapja minden elfogyást és vásárlást megőriz. Ebből látszik, hogy egy termék
+   * általában meddig tart ki; ha a mostani már majdnem ennyi ideje van itthon, javaslat lesz belőle.
+   */
+
+  var hist = { list: null, at: 0, busy: false, off: false };
+  (function () {
+    try {
+      var v = JSON.parse(localStorage.getItem(HISTORY_KEY) || 'null');
+      if (v && v.owner === dataOwner() && Array.isArray(v.list)) hist.list = v.list;
+    } catch (e) {}
+  })();
+
+  function nowMin() { return Date.now() / 60000; }
+
+  function saveHistory() {
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify({ owner: dataOwner(), list: hist.list })); } catch (e) {}
+  }
+
+  /** Az előzmények letöltése, a lista után, a háttérben. Régi Code.gs-nél nincs ilyen: akkor javaslat sincs. */
+  function loadHistory(force) {
+    if (hist.busy || hist.off || (!force && Date.now() - hist.at < HISTORY_MS)) return;
+    var writesAtStart = S.writes;
+    hist.busy = true;
+    hist.at = Date.now();
+    try {
+      server()
+        .withSuccessHandler(function (list) {
+          hist.busy = false;
+          if (!Array.isArray(list)) return;
+          if (S.writes !== writesAtStart) { hist.at = 0; return; }   // közben változott valami: a következő frissítéskor újra
+          hist.list = list;
+          saveHistory();
+          if (S.data && !S.newOpen && S.tab === 'list') render();
+        })
+        .withFailureHandler(function (err) {
+          hist.busy = false;
+          if (/Ismeretlen művelet/i.test((err && err.message) || '')) hist.off = true;
+          else hist.at = Date.now() - HISTORY_MS + 5 * 60000;        // hálózati hiba: 5 perc múlva újra
+        })
+        .getHistory(KEY);
+    } catch (e) { hist.busy = false; hist.off = true; }
+  }
+
+  /** Történt-e máshol (az iPaden) fogyás vagy pótlás: akkor az előzmények is újak. */
+  function stockChanged(before, after) {
+    if (!before) return true;
+    var had = {};
+    before.products.forEach(function (p) { had[p.id] = p.have; });
+    return after.products.some(function (p) { return had[p.id] !== p.have; });
+  }
+
+  /** Amit ezen a telefonon csináltál, az azonnal beleszámít, nem kell megvárni a letöltést. */
+  function addEvent(p, code) {
+    if (!hist.list || !p) return;
+    for (var i = 0; i < hist.list.length; i++) {
+      if (hist.list[i].id === p.id) { hist.list[i].e.push([Math.round(nowMin()), code]); saveHistory(); return; }
+    }
+    hist.list.push({ id: p.id, name: p.name, e: [[Math.round(nowMin()), code]] });
+    saveHistory();
+  }
+
+  /** Egy termék eseményei: azonosító szerint, törlés és újrafelvétel után név szerint is. */
+  function eventsOf(p) {
+    var name = p.name.toLowerCase();
+    var out = [];
+    hist.list.forEach(function (h) {
+      if (h.id === p.id || String(h.name).toLowerCase() === name) out = out.concat(h.e);
+    });
+    return out.sort(function (a, b) { return a[0] - b[0]; });
+  }
+
+  /** Mióta van itthon, és eddig általában meddig tartott ki: { home: perc, since: nap, days: nap, n: hányszor } vagy null. */
+  function usage(p) {
+    var home = null, out = null, before = null;
+    var durations = [];
+    eventsOf(p).forEach(function (ev) {
+      var t = ev[0];
+      if (ev[1] === 'o') {
+        if (out !== null) return;
+        if (home !== null) {
+          var d = (t - home) / 1440;
+          var counted = d >= 0.5;                     // fél napnál rövidebb: inkább javítás, mint fogyás
+          if (counted) durations.push(d);
+          before = { home: home, counted: counted };
+        }
+        out = t;
+        home = null;
+        return;
+      }
+      if (out !== null && ev[1] === 'h' && t - out <= 15) {   // negyed órán belül visszajelölve: félrekoppintás volt
+        if (before && before.counted) durations.pop();
+        home = before ? before.home : null;
+      } else if (ev[1] === 'b' || out !== null || home === null) home = t;   // a vásárlás mindig friss készlet
+      out = null;
+      before = null;
+    });
+    if (!durations.length) return null;
+    var last = durations.slice(-6).sort(function (a, b) { return a - b; });
+    var m = Math.floor(last.length / 2);
+    var days = last.length % 2 ? last[m] : (last[m - 1] + last[m]) / 2;
+    return { home: home, since: home === null ? 0 : (nowMin() - home) / 1440, days: Math.max(days, 1), n: last.length };
+  }
+
+  function snoozes() {
+    try { return JSON.parse(localStorage.getItem(SNOOZE_KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+
+  function saveSnoozes(map) {
+    try { localStorage.setItem(SNOOZE_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+
+  /** Amik lassan elfogyhatnak, elöl a legesélyesebb. Minél többször láttuk elfogyni, annál korábban szól. */
+  function dueProducts() {
+    if (!S.data || !hist.list || hist.off) return [];
+    var asleep = snoozes();
+    var now = nowMin();
+    return S.data.products.map(function (p) {
+      if (!p.have) return null;
+      var u = usage(p);
+      if (!u || u.home === null) return null;
+      var ratio = u.since / u.days;
+      if (ratio < (u.n >= 3 ? 0.8 : u.n === 2 ? 0.9 : 1)) return null;
+      if (u.since > Math.max(u.days * 3, u.days + 21)) return null;   // nagyon régi: valószínűleg már másképp veszitek
+      var z = asleep[p.id];
+      if (z && z.home === u.home && now < z.until) return null;
+      return { p: p, u: u, score: ratio * (u.n >= 3 ? 1 : u.n === 2 ? 0.9 : 0.75) };
+    }).filter(Boolean).sort(function (a, b) { return (b.score - a.score) || compareNames(a.p, b.p); });
+  }
+
+  /** Van már Napló, de még egyetlen termék teljes köre sincs meg. */
+  function isLearning() {
+    return !!hist.list && !hist.off && !S.data.products.some(function (p) { return usage(p); });
+  }
+
+  function span(days) {
+    if (days < 13.5) return Math.max(1, Math.round(days)) + ' nap';
+    if (days < 59) return Math.round(days / 7) + ' hét';
+    return Math.round(days / 30.4) + ' hónap';
+  }
+
+  function sinceText(days) {
+    if (days < 13.5) return Math.max(1, Math.round(days)) + ' napja';
+    if (days < 59) return Math.round(days / 7) + ' hete';
+    return Math.round(days / 30.4) + ' hónapja';
+  }
+
+  function lastsText(days) {
+    return span(days).replace(/nap$/, 'napig').replace(/hét$/, 'hétig').replace(/hónap$/, 'hónapig') + ' elég';
+  }
+
+  function dueSection(max) {
+    var list = dueProducts().slice(0, max);
+    if (!list.length) return '';
+    return '<section><div class="sec-head"><h2>Lassan elfogyhat</h2></div><div class="card">' + list.map(function (d) {
+      return '<div class="erow due"><span class="sname"><span class="name">' + esc(d.p.name) + '</span>' +
+        '<span class="scat">' + sinceText(d.u.since) + ' itthon, ' + lastsText(d.u.days) + '</span></span>' + listButton(d.p) +
+        '<button type="button" class="skip-btn" data-skip="' + esc(d.p.id) + '" aria-label="Még van: ' + esc(d.p.name) + '">' + CLOSE + '</button></div>';
+    }).join('') + '</div><p class="foot-note">Becslés az eddigi vásárlásokból. Ha még van belőle, koppints az X-re.</p></section>';
+  }
+
+  /** „Még van”: egy ideig nem javasolja. */
+  function skipDue(id) {
+    var p = S.data.products[findIndex(id)];
+    var u = p && usage(p);
+    if (!u) return;
+    var days = Math.min(30, Math.max(2, Math.round(u.days * 0.3)));
+    var map = snoozes();
+    var old = map[id];
+    map[id] = { home: u.home, until: nowMin() + days * 1440 };
+    saveSnoozes(map);
+    render();
+    toast(p.name + ': még van. ' + days + ' nap múlva szólok újra.', function () {
+      var m = snoozes();
+      if (old) m[id] = old; else delete m[id];
+      saveSnoozes(m);
+      render();
+    });
+  }
+
+  function listAndTell(id) {
+    var p = S.data.products[findIndex(id)];
+    var had = p && p.have;
+    if (p && toggleOnList(id)) {
+      toast(p.have ? p.name + ' lekerült a listáról' : p.name + ' felkerült a bevásárlólistára', function () { revertOnList(id, had); });
+    }
   }
 
   /* ---------------- Receptek ----------------
@@ -1166,8 +1372,11 @@
 
     if (!q) {
       var onList = S.data.products.filter(function (p) { return !p.have; }).length;
-      $('list').innerHTML = blank(BIG_SEARCH, 'Mit tennél a listára?', 'Kezdd el beírni a termék nevét, ékezet nélkül is megtalálja.',
-        '<p class="count-line">' + (onList ? 'A listán most <strong>' + onList + ' tétel</strong> van.' : 'A bevásárlólista most üres.') + '</p>');
+      var due = dueSection(8);
+      var countLine = '<p class="count-line">' + (onList ? 'A listán most <strong>' + onList + ' tétel</strong> van.' : 'A bevásárlólista most üres.') + '</p>';
+      var learning = due || !isLearning() ? '' : '<p class="count-line">Figyelem, mi milyen gyorsan fogy. Pár hét múlva itt javaslom, mi lehet kifogyóban.</p>';
+      $('list').innerHTML = due + blank(BIG_SEARCH, 'Mit tennél a listára?', 'Kezdd el beírni a termék nevét, ékezet nélkül is megtalálja.', countLine + learning)
+        .replace('class="blank"', due ? 'class="blank is-low"' : 'class="blank"');
       return;
     }
 
@@ -1281,17 +1490,6 @@
   }
 
   var noteTimer = null;
-  // Szerkesztő módban: felteszi a terméket a bevásárlólistára, vagy leveszi róla.
-  function listButton(p) {
-    var busy = S.listBusy[p.id] ? ' disabled' : '';
-    if (p.have) {
-      return '<button type="button" class="list-btn" data-list="' + esc(p.id) + '" aria-pressed="false" aria-label="Listára: ' + esc(p.name) + '"' + busy + '>' +
-        PLUS_C + '<span>Listára</span></button>';
-    }
-    return '<button type="button" class="list-btn is-on" data-list="' + esc(p.id) + '" aria-pressed="true" aria-label="Levétel a listáról: ' + esc(p.name) + '"' + busy + '>' +
-      CHECK_C + '<span>Listán</span></button>';
-  }
-
   function toggleOnList(id) {
     var idx = findIndex(id);
     if (idx === -1 || S.listBusy[id]) return false;
@@ -1307,6 +1505,7 @@
     write()
       .withSuccessHandler(function () {
         delete S.listBusy[id];
+        addEvent(p, toList ? 'o' : 'h');
         saveData();
         render();
       })
@@ -1359,7 +1558,7 @@
         S.cart = S.cart.filter(function (id) { return ids.indexOf(id) === -1; });
         saveCart();
         S.data.products.forEach(function (p) {
-          if (ids.indexOf(p.id) !== -1) { p.have = true; p.missingSince = 0; }
+          if (ids.indexOf(p.id) !== -1) { p.have = true; p.missingSince = 0; addEvent(p, 'b'); }
         });
         saveData();
         note(ids.length + ' tétel bekerült a kamrába', 'A konyhai iPaden ezek már „van itthon” jelöléssel szerepelnek.', false);
@@ -1493,6 +1692,7 @@
       .withSuccessHandler(function (product) {
         S.adding = false;
         S.data.products.push(product);
+        addEvent(product, product.have ? 'h' : 'o');
         saveData();
         S.newOpen = false;
         S.query = product.name;
@@ -1561,22 +1761,20 @@
     var t = e.target;
     var el;
     if (S.mode === 'list') {
-      if ((el = closest(t, '[data-list]'))) { toggleOnList(el.getAttribute('data-list')); return; }
+      if ((el = closest(t, '[data-skip]'))) { skipDue(el.getAttribute('data-skip')); return; }
+      if ((el = closest(t, '[data-list]'))) {
+        if (S.tab === 'list') listAndTell(el.getAttribute('data-list'));
+        else toggleOnList(el.getAttribute('data-list'));
+        return;
+      }
       if ((el = closest(t, '[data-recipe]'))) { openRecipe(el.getAttribute('data-recipe')); return; }
       if (closest(t, '[data-retry]')) { S.error = false; render(); load(); return; }
       el = closest(t, '[data-id]');
       if (el) toggle(el.getAttribute('data-id'));
       return;
     }
-    if ((el = closest(t, '[data-list]'))) {
-      var lid = el.getAttribute('data-list');
-      var lp = S.data.products[findIndex(lid)];
-      var wasHave = lp && lp.have;
-      if (lp && toggleOnList(lid)) {
-        toast(lp.have ? lp.name + ' lekerült a listáról' : lp.name + ' felkerült a bevásárlólistára', function () { revertOnList(lid, wasHave); });
-      }
-      return;
-    }
+    if ((el = closest(t, '[data-skip]'))) { skipDue(el.getAttribute('data-skip')); return; }
+    if ((el = closest(t, '[data-list]'))) { listAndTell(el.getAttribute('data-list')); return; }
     if ((el = closest(t, '[data-del]'))) { removeProduct(el.getAttribute('data-del'), true); return; }
     if ((el = closest(t, '[data-ask]'))) {
       var id = el.getAttribute('data-ask');
